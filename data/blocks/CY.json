@@ -1,0 +1,128 @@
+{
+  "code": "CY",
+  "name": "Cybersecurity Block",
+  "floors": [
+    {
+      "id": "G",
+      "label": "Ground",
+      "planImage": "assets/plans/CY_G.png",
+      "rooms": [
+        {
+          "id": "CY-001",
+          "name": "Cybersecurity Reception (Placeholder)",
+          "department": "CY",
+          "x": 48,
+          "y": 58,
+          "description": "Placeholder ground-floor reception area. Update after placing CY_G.png."
+        },
+        {
+          "id": "CY-002",
+          "name": "Network Security Lab (Placeholder)",
+          "department": "CY",
+          "x": 28,
+          "y": 40,
+          "description": "Placeholder ground-floor lab pin."
+        }
+      ],
+      "utilities": [
+        { "type": "washroom", "label": "Washroom (G)", "x": 78, "y": 24 },
+        { "type": "water", "label": "Water Cooler", "x": 70, "y": 34 },
+        { "type": "vending", "label": "Vending Machine", "x": 60, "y": 74 },
+        { "type": "bin", "label": "Waste Bin", "x": 24, "y": 74 }
+      ],
+      "panoramas": [
+        { "id": "CY_G_ENTRY", "label": "360° CY Entrance", "image": "assets/360/CY_G_ENTRY.jpg", "x": 50, "y": 42 }
+      ]
+    },
+    {
+      "id": "1",
+      "label": "1st Floor",
+      "planImage": "assets/plans/CY_1.png",
+      "rooms": [
+        {
+          "id": "CY-101",
+          "name": "Classroom 101 (Placeholder)",
+          "department": "CY",
+          "x": 36,
+          "y": 38,
+          "description": "Placeholder 1st-floor classroom."
+        },
+        {
+          "id": "CY-102",
+          "name": "Faculty Room (Placeholder)",
+          "department": "CY",
+          "x": 66,
+          "y": 46,
+          "description": "Placeholder faculty cabin cluster."
+        }
+      ],
+      "utilities": [
+        { "type": "washroom", "label": "Washroom (1F)", "x": 80, "y": 26 },
+        { "type": "water", "label": "Water Dispenser", "x": 70, "y": 36 }
+      ],
+      "panoramas": [
+        { "id": "CY_1_HALL", "label": "360° 1F Hallway", "image": "assets/360/CY_1_HALL.jpg", "x": 50, "y": 52 }
+      ]
+    },
+    {
+      "id": "2",
+      "label": "2nd Floor",
+      "planImage": "assets/plans/CY_2.png",
+      "rooms": [
+        {
+          "id": "CY-201",
+          "name": "SOC Simulation Lab (Placeholder)",
+          "department": "CY",
+          "x": 42,
+          "y": 44,
+          "description": "Placeholder 2nd-floor lab."
+        }
+      ],
+      "utilities": [
+        { "type": "washroom", "label": "Washroom (2F)", "x": 80, "y": 26 },
+        { "type": "bin", "label": "Corridor Bin", "x": 26, "y": 68 }
+      ],
+      "panoramas": []
+    },
+    {
+      "id": "3",
+      "label": "3rd Floor",
+      "planImage": "assets/plans/CY_3.png",
+      "rooms": [
+        {
+          "id": "CY-301",
+          "name": "Classroom 301 (Placeholder)",
+          "department": "CY",
+          "x": 38,
+          "y": 46,
+          "description": "Placeholder 3rd-floor classroom."
+        }
+      ],
+      "utilities": [
+        { "type": "water", "label": "Water Point", "x": 72, "y": 32 },
+        { "type": "bin", "label": "Corridor Bin", "x": 30, "y": 72 }
+      ],
+      "panoramas": []
+    },
+    {
+      "id": "4",
+      "label": "4th Floor",
+      "planImage": "assets/plans/CY_4.png",
+      "rooms": [
+        {
+          "id": "CY-401",
+          "name": "Cyber Seminar Hall (Placeholder)",
+          "department": "CY",
+          "x": 50,
+          "y": 42,
+          "description": "Placeholder 4th-floor seminar hall."
+        }
+      ],
+      "utilities": [
+        { "type": "washroom", "label": "Washroom (4F)", "x": 80, "y": 24 },
+        { "type": "water", "label": "Water Point", "x": 70, "y": 34 }
+      ],
+      "panoramas": []
+    }
+  ]
+}

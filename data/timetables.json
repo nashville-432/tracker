@@ -1,0 +1,114 @@
+{
+  "department": "CY",
+  "bellSchedule": [
+    { "id": "S1", "label": "S1", "start": "09:20", "end": "10:15", "type": "class" },
+    { "id": "S2", "label": "S2", "start": "10:15", "end": "11:10", "type": "class" },
+    { "id": "BRK1", "label": "Short Break", "start": "11:10", "end": "11:30", "type": "break" },
+    { "id": "S3", "label": "S3", "start": "11:30", "end": "12:25", "type": "class" },
+    { "id": "S4", "label": "S4", "start": "12:25", "end": "13:20", "type": "class" },
+    { "id": "BRK2", "label": "Lunch Break", "start": "13:20", "end": "14:05", "type": "break" },
+    { "id": "S5", "label": "S5", "start": "14:05", "end": "15:00", "type": "class" },
+    { "id": "S6", "label": "S6", "start": "15:00", "end": "15:55", "type": "class" },
+    { "id": "S7", "label": "S7", "start": "15:55", "end": "16:50", "type": "class" }
+  ],
+  "sections": [
+    {
+      "id": "CY-3A",
+      "label": "3rd Sem - A",
+      "semester": 3,
+      "department": "CY",
+      "homeBlock": "CY",
+      "homeFloor": "1",
+      "homeRoom": "CY-101",
+      "slots": [
+        { "day": "Monday", "start": "09:20", "end": "10:15", "subject": "Data Structures (Placeholder)", "faculty": "Prof. A. Rao", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Monday", "start": "10:15", "end": "11:10", "subject": "Digital Logic & CO (Placeholder)", "faculty": "Prof. S. Nair", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Monday", "start": "11:30", "end": "12:25", "subject": "Operating Systems (Placeholder)", "faculty": "Prof. R. Kulkarni", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Monday", "start": "12:25", "end": "13:20", "subject": "Discrete Math (Placeholder)", "faculty": "Prof. M. Hegde", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Monday", "start": "14:05", "end": "15:00", "subject": "DS Lab (Placeholder)", "faculty": "Prof. A. Rao", "blockCode": "CY", "floorId": "0", "room": "CY-002" },
+        { "day": "Monday", "start": "15:00", "end": "15:55", "subject": "DS Lab (Placeholder)", "faculty": "Prof. A. Rao", "blockCode": "CY", "floorId": "0", "room": "CY-002" },
+        { "day": "Tuesday", "start": "09:20", "end": "10:15", "subject": "Operating Systems (Placeholder)", "faculty": "Prof. R. Kulkarni", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Tuesday", "start": "10:15", "end": "11:10", "subject": "Discrete Math (Placeholder)", "faculty": "Prof. M. Hegde", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Tuesday", "start": "11:30", "end": "12:25", "subject": "Java & OOP (Placeholder)", "faculty": "Prof. K. Bhat", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Tuesday", "start": "14:05", "end": "15:00", "subject": "Cyber Foundations (Placeholder)", "faculty": "Prof. P. Sharma", "blockCode": "CY", "floorId": "2", "room": "CY-201" },
+        { "day": "Wednesday", "start": "09:20", "end": "10:15", "subject": "Data Structures (Placeholder)", "faculty": "Prof. A. Rao", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Wednesday", "start": "11:30", "end": "12:25", "subject": "Digital Logic & CO (Placeholder)", "faculty": "Prof. S. Nair", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Wednesday", "start": "15:00", "end": "15:55", "subject": "Tutorial / Mentoring (Placeholder)", "faculty": "Prof. A. Rao", "blockCode": "CY", "floorId": "1", "room": "CY-102" },
+        { "day": "Thursday", "start": "09:20", "end": "10:15", "subject": "Java & OOP (Placeholder)", "faculty": "Prof. K. Bhat", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Thursday", "start": "10:15", "end": "11:10", "subject": "Operating Systems (Placeholder)", "faculty": "Prof. R. Kulkarni", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Thursday", "start": "14:05", "end": "15:00", "subject": "OS Lab (Placeholder)", "faculty": "Prof. R. Kulkarni", "blockCode": "NB", "floorId": "G", "room": "NB-002" },
+        { "day": "Friday", "start": "09:20", "end": "10:15", "subject": "Discrete Math (Placeholder)", "faculty": "Prof. M. Hegde", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Friday", "start": "11:30", "end": "12:25", "subject": "Cyber Foundations (Placeholder)", "faculty": "Prof. P. Sharma", "blockCode": "CY", "floorId": "1", "room": "CY-101" },
+        { "day": "Friday", "start": "15:55", "end": "16:50", "subject": "Seminar / Club Hour (Placeholder)", "faculty": "Dept. Faculty", "blockCode": "CY", "floorId": "4", "room": "CY-401" }
+      ]
+    },
+    {
+      "id": "CY-3B",
+      "label": "3rd Sem - B",
+      "semester": 3,
+      "department": "CY",
+      "homeBlock": "CY",
+      "homeFloor": "3",
+      "homeRoom": "CY-301",
+      "slots": [
+        { "day": "Monday", "start": "09:20", "end": "10:15", "subject": "Operating Systems (Placeholder)", "faculty": "Prof. R. Kulkarni", "blockCode": "CY", "floorId": "3", "room": "CY-301" },
+        { "day": "Monday", "start": "10:15", "end": "11:10", "subject": "Data Structures (Placeholder)", "faculty": "Prof. A. Rao", "blockCode": "CY", "floorId": "3", "room": "CY-301" },
+        { "day": "Monday", "start": "11:30", "end": "12:25", "subject": "Java & OOP (Placeholder)", "faculty": "Prof. K. Bhat", "blockCode": "CY", "floorId": "3", "room": "CY-301" },
+        { "day": "Monday", "start": "14:05", "end": "15:00", "subject": "Digital Logic & CO (Placeholder)", "faculty": "Prof. S. Nair", "blockCode": "CY", "floorId": "3", "room": "CY-301" },
+        { "day": "Tuesday", "start": "09:20", "end": "10:15", "subject": "Discrete Math (Placeholder)", "faculty": "Prof. M. Hegde", "blockCode": "CY", "floorId": "3", "room": "CY-301" },
+        { "day": "Tuesday", "start": "11:30", "end": "12:25", "subject": "DS Lab (Placeholder)", "faculty": "Prof. A. Rao", "blockCode": "CY", "floorId": "G", "room": "CY-002" },
+        { "day": "Tuesday", "start": "12:25", "end": "13:20", "subject": "DS Lab (Placeholder)", "faculty": "Prof. A. Rao", "blockCode": "CY", "floorId": "G", "room": "CY-002" },
+        { "day": "Wednesday", "start": "09:20", "end": "10:15", "subject": "Cyber Foundations (Placeholder)", "faculty": "Prof. P. Sharma", "blockCode": "CY", "floorId": "3", "room": "CY-301" },
+        { "day": "Wednesday", "start": "14:05", "end": "15:00", "subject": "Operating Systems (Placeholder)", "faculty": "Prof. R. Kulkarni", "blockCode": "CY", "floorId": "3", "room": "CY-301" },
+        { "day": "Thursday", "start": "10:15", "end": "11:10", "subject": "Data Structures (Placeholder)", "faculty": "Prof. A. Rao", "blockCode": "CY", "floorId": "3", "room": "CY-301" },
+        { "day": "Thursday", "start": "11:30", "end": "12:25", "subject": "Java & OOP (Placeholder)", "faculty": "Prof. K. Bhat", "blockCode": "MECH", "floorId": "2", "room": "207B" },
+        { "day": "Friday", "start": "09:20", "end": "10:15", "subject": "Digital Logic & CO (Placeholder)", "faculty": "Prof. S. Nair", "blockCode": "CY", "floorId": "3", "room": "CY-301" },
+        { "day": "Friday", "start": "15:00", "end": "15:55", "subject": "Mentoring (Placeholder)", "faculty": "Prof. K. Bhat", "blockCode": "CY", "floorId": "1", "room": "CY-102" }
+      ]
+    },
+    {
+      "id": "CY-5A",
+      "label": "5th Sem",
+      "semester": 5,
+      "department": "CY",
+      "homeBlock": "CY",
+      "homeFloor": "2",
+      "homeRoom": "CY-201",
+      "slots": [
+        { "day": "Monday", "start": "09:20", "end": "10:15", "subject": "Network Security (Placeholder)", "faculty": "Prof. P. Sharma", "blockCode": "CY", "floorId": "2", "room": "CY-201" },
+        { "day": "Monday", "start": "10:15", "end": "11:10", "subject": "Cryptography (Placeholder)", "faculty": "Prof. V. Joshi", "blockCode": "CY", "floorId": "2", "room": "CY-201" },
+        { "day": "Monday", "start": "11:30", "end": "12:25", "subject": "Computer Networks (Placeholder)", "faculty": "Prof. D. Shetty", "blockCode": "CY", "floorId": "2", "room": "CY-201" },
+        { "day": "Monday", "start": "14:05", "end": "15:00", "subject": "SOC Simulation Lab (Placeholder)", "faculty": "Prof. P. Sharma", "blockCode": "CY", "floorId": "2", "room": "CY-201" },
+        { "day": "Tuesday", "start": "09:20", "end": "10:15", "subject": "Software Engineering (Placeholder)", "faculty": "Prof. N. Menon", "blockCode": "CY", "floorId": "2", "room": "CY-201" },
+        { "day": "Tuesday", "start": "14:05", "end": "15:00", "subject": "Web Security Lab (Placeholder)", "faculty": "Prof. V. Joshi", "blockCode": "NB", "floorId": "LG", "room": "NB-LG01" },
+        { "day": "Wednesday", "start": "10:15", "end": "11:10", "subject": "Cryptography (Placeholder)", "faculty": "Prof. V. Joshi", "blockCode": "CY", "floorId": "2", "room": "CY-201" },
+        { "day": "Wednesday", "start": "11:30", "end": "12:25", "subject": "Network Security (Placeholder)", "faculty": "Prof. P. Sharma", "blockCode": "CY", "floorId": "2", "room": "CY-201" },
+        { "day": "Thursday", "start": "09:20", "end": "10:15", "subject": "Computer Networks (Placeholder)", "faculty": "Prof. D. Shetty", "blockCode": "CY", "floorId": "2", "room": "CY-201" },
+        { "day": "Thursday", "start": "15:00", "end": "15:55", "subject": "Mini Project Review (Placeholder)", "faculty": "Dept. Panel", "blockCode": "CY", "floorId": "4", "room": "CY-401" },
+        { "day": "Friday", "start": "09:20", "end": "10:15", "subject": "Software Engineering (Placeholder)", "faculty": "Prof. N. Menon", "blockCode": "CY", "floorId": "2", "room": "CY-201" },
+        { "day": "Friday", "start": "11:30", "end": "12:25", "subject": "Open Elective (Placeholder)", "faculty": "Prof. D. Shetty", "blockCode": "MECH", "floorId": "2", "room": "203" }
+      ]
+    },
+    {
+      "id": "CY-7A",
+      "label": "7th Sem",
+      "semester": 7,
+      "department": "CY",
+      "homeBlock": "CY",
+      "homeFloor": "4",
+      "homeRoom": "CY-401",
+      "slots": [
+        { "day": "Monday", "start": "09:20", "end": "10:15", "subject": "Cloud Security (Placeholder)", "faculty": "Prof. V. Joshi", "blockCode": "CY", "floorId": "4", "room": "CY-401" },
+        { "day": "Monday", "start": "10:15", "end": "11:10", "subject": "Digital Forensics (Placeholder)", "faculty": "Prof. P. Sharma", "blockCode": "CY", "floorId": "4", "room": "CY-401" },
+        { "day": "Monday", "start": "14:05", "end": "15:00", "subject": "Capstone Project (Placeholder)", "faculty": "Project Guide", "blockCode": "CY", "floorId": "4", "room": "CY-401" },
+        { "day": "Tuesday", "start": "09:20", "end": "10:15", "subject": "Ethical Hacking (Placeholder)", "faculty": "Prof. P. Sharma", "blockCode": "CY", "floorId": "G", "room": "CY-002" },
+        { "day": "Tuesday", "start": "11:30", "end": "12:25", "subject": "Cyber Law & Ethics (Placeholder)", "faculty": "Prof. N. Menon", "blockCode": "CY", "floorId": "4", "room": "CY-401" },
+        { "day": "Wednesday", "start": "09:20", "end": "10:15", "subject": "Cloud Security (Placeholder)", "faculty": "Prof. V. Joshi", "blockCode": "CY", "floorId": "4", "room": "CY-401" },
+        { "day": "Wednesday", "start": "14:05", "end": "15:00", "subject": "Forensics Lab (Placeholder)", "faculty": "Prof. P. Sharma", "blockCode": "CY", "floorId": "G", "room": "CY-002" },
+        { "day": "Thursday", "start": "10:15", "end": "11:10", "subject": "Digital Forensics (Placeholder)", "faculty": "Prof. P. Sharma", "blockCode": "CY", "floorId": "4", "room": "CY-401" },
+        { "day": "Thursday", "start": "11:30", "end": "12:25", "subject": "Major Project Work (Placeholder)", "faculty": "Project Guide", "blockCode": "CY", "floorId": "4", "room": "CY-401" },
+        { "day": "Friday", "start": "09:20", "end": "10:15", "subject": "Placement Training (Placeholder)", "faculty": "T&P Cell", "blockCode": "AUDI", "floorId": "G", "room": "AUDI" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "code": "NB",
+  "name": "New IT Block",
+  "floors": [
+    {
+      "id": "LG",
+      "label": "Lower Ground",
+      "planImage": "assets/plans/NB_LG.png",
+      "rooms": [
+        {
+          "id": "NB-LG01",
+          "name": "Innovation Lab (Placeholder)",
+          "department": "IT",
+          "x": 36,
+          "y": 48,
+          "description": "Placeholder lower-ground lab. Update after placing NB_LG.png."
+        }
+      ],
+      "utilities": [
+        { "type": "washroom", "label": "Washroom (LG)", "x": 78, "y": 26 },
+        { "type": "bin", "label": "Waste Bin", "x": 22, "y": 74 }
+      ],
+      "panoramas": []
+    },
+    {
+      "id": "G",
+      "label": "Ground",
+      "planImage": "assets/plans/NB_G.png",
+      "rooms": [
+        {
+          "id": "NB-001",
+          "name": "NB Main Atrium (Placeholder)",
+          "department": "IT",
+          "x": 50,
+          "y": 54,
+          "description": "Placeholder main entrance atrium."
+        },
+        {
+          "id": "NB-002",
+          "name": "Computer Lab G2 (Placeholder)",
+          "department": "IT",
+          "x": 28,
+          "y": 38,
+          "description": "Placeholder ground-floor computer lab."
+        }
+      ],
+      "utilities": [
+        { "type": "washroom", "label": "Washroom (G)", "x": 80, "y": 24 },
+        { "type": "water", "label": "Water Cooler", "x": 72, "y": 34 },
+        { "type": "vending", "label": "Vending Machine", "x": 62, "y": 74 },
+        { "type": "bin", "label": "Recycling Bin", "x": 24, "y": 74 }
+      ],
+      "panoramas": [
+        { "id": "NB_G_ATRIUM", "label": "360° NB Atrium", "image": "assets/360/NB_G_ATRIUM.jpg", "x": 50, "y": 40 }
+      ]
+    },
+    {
+      "id": "1",
+      "label": "1st Floor",
+      "planImage": "assets/plans/NB_1.png",
+      "rooms": [
+        {
+          "id": "NB-101",
+          "name": "Classroom 101 (Placeholder)",
+          "department": "IT",
+          "x": 34,
+          "y": 42,
+          "description": "Placeholder 1st-floor classroom."
+        },
+        {
+          "id": "NB-102",
+          "name": "Staffroom (Placeholder)",
+          "department": "IT",
+          "x": 64,
+          "y": 44,
+          "description": "Placeholder department staffroom."
+        }
+      ],
+      "utilities": [
+        { "type": "washroom", "label": "Washroom (1F)", "x": 80, "y": 26 },
+        { "type": "water", "label": "Water Dispenser", "x": 72, "y": 36 }
+      ],
+      "panoramas": [
+        { "id": "NB_1_CORRIDOR", "label": "360° 1F Corridor", "image": "assets/360/NB_1_CORRIDOR.jpg", "x": 48, "y": 54 }
+      ]
+    },
+    {
+      "id": "2",
+      "label": "2nd Floor",
+      "planImage": "assets/plans/NB_2.png",
+      "rooms": [
+        {
+          "id": "NB-201",
+          "name": "Systems Lab (Placeholder)",
+          "department": "IT",
+          "x": 42,
+          "y": 46,
+          "description": "Placeholder 2nd-floor systems lab."
+        }
+      ],
+      "utilities": [
+        { "type": "washroom", "label": "Washroom (2F)", "x": 80, "y": 26 },
+        { "type": "bin", "label": "Corridor Bin", "x": 28, "y": 70 }
+      ],
+      "panoramas": []
+    },
+    {
+      "id": "3",
+      "label": "3rd Floor",
+      "planImage": "assets/plans/NB_3.png",
+      "rooms": [
+        {
+          "id": "NB-301",
+          "name": "Seminar Hall 301 (Placeholder)",
+          "department": "IT",
+          "x": 48,
+          "y": 44,
+          "description": "Placeholder 3rd-floor seminar hall."
+        }
+      ],
+      "utilities": [
+        { "type": "water", "label": "Water Point", "x": 72, "y": 32 },
+        { "type": "bin", "label": "Corridor Bin", "x": 30, "y": 72 }
+      ],
+      "panoramas": []
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "code": "MECH",
+  "name": "Mechanical Block",
+  "floors": [
+    {
+      "id": "B",
+      "label": "B (Pending)",
+      "planImage": "assets/plans/MECH_B.png",
+      "rooms": [
+        {
+          "id": "MECH-B01",
+          "name": "Basement Workshop (Placeholder)",
+          "department": "ME",
+          "x": 45,
+          "y": 50,
+          "description": "Basement mapping pending real CAED screenshot."
+        }
+      ],
+      "utilities": [
+        { "type": "bin", "label": "Waste Bin", "x": 20, "y": 78 }
+      ],
+      "panoramas": []
+    },
+    {
+      "id": "G",
+      "label": "Ground",
+      "planImage": "assets/plans/MECH_G.png",
+      "rooms": [
+        {
+          "id": "MECH-001",
+          "name": "CAD / CAM Lab (Placeholder)",
+          "department": "ME",
+          "x": 30,
+          "y": 38,
+          "description": "Placeholder ground-floor lab pin. Update coordinates after placing MECH_G.png."
+        },
+        {
+          "id": "MECH-002",
+          "name": "Mechanical Lobby (Placeholder)",
+          "department": "ME",
+          "x": 55,
+          "y": 58,
+          "description": "Main entrance lobby placeholder."
+        }
+      ],
+      "utilities": [
+        { "type": "washroom", "label": "Washroom (G)", "x": 78, "y": 24 },
+        { "type": "water", "label": "Water Cooler", "x": 68, "y": 32 },
+        { "type": "vending", "label": "Vending Machine", "x": 48, "y": 74 },
+        { "type": "bin", "label": "Recycling Bin", "x": 22, "y": 76 }
+      ],
+      "panoramas": [
+        { "id": "MECH_G_LOBBY", "label": "360° Main Lobby", "image": "assets/360/MECH_G_LOBBY.jpg", "x": 50, "y": 46 }
+      ]
+    },
+    {
+      "id": "1",
+      "label": "1st Floor",
+      "planImage": "assets/plans/MECH_1.png",
+      "rooms": [
+        {
+          "id": "MECH-101",
+          "name": "Lecture Hall 101 (Placeholder)",
+          "department": "ME",
+          "x": 34,
+          "y": 42,
+          "description": "Placeholder 1st-floor classroom."
+        },
+        {
+          "id": "MECH-102",
+          "name": "Department Office (Placeholder)",
+          "department": "ME",
+          "x": 64,
+          "y": 44,
+          "description": "Placeholder HOD / staff office."
+        }
+      ],
+      "utilities": [
+        { "type": "washroom", "label": "Washroom (1F)", "x": 80, "y": 26 },
+        { "type": "water", "label": "Water Dispenser", "x": 72, "y": 34 }
+      ],
+      "panoramas": [
+        { "id": "MECH_1_CORRIDOR", "label": "360° 1F Corridor", "image": "assets/360/MECH_1_CORRIDOR.jpg", "x": 50, "y": 54 }
+      ]
+    },
+    {
+      "id": "2",
+      "label": "2nd Floor",
+      "planImage": "assets/plans/MECH_2.png",
+      "rooms": [
+        {
+          "id": "MECH-201",
+          "name": "Seminar Hall (Placeholder)",
+          "department": "ME",
+          "x": 40,
+          "y": 40,
+          "description": "Placeholder 2nd-floor seminar hall."
+        }
+      ],
+      "utilities": [
+        { "type": "washroom", "label": "Washroom (2F)", "x": 80, "y": 28 },
+        { "type": "bin", "label": "Corridor Bin", "x": 28, "y": 68 }
+      ],
+      "panoramas": []
+    },
+    {
+      "id": "3",
+      "label": "3rd Floor",
+      "planImage": "assets/plans/MECH_3.png",
+      "rooms": [
+        {
+          "id": "MECH-301",
+          "name": "Project Lab 301 (Placeholder)",
+          "department": "ME",
+          "x": 46,
+          "y": 48,
+          "description": "Placeholder 3rd-floor project lab."
+        }
+      ],
+      "utilities": [
+        { "type": "water", "label": "Water Point", "x": 70, "y": 30 },
+        { "type": "bin", "label": "Corridor Bin", "x": 30, "y": 72 }
+      ],
+      "panoramas": []
+    }
+  ]
+}
