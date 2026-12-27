@@ -47,67 +47,7 @@ body.is-landing-active .app-shell {
   opacity: 0.22;
 }
 
-/* Top Pill Navigation Bar */
-.lp-header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  padding: 20px 24px 12px;
-  display: flex;
-  justify-content: center;
-}
-
-.lp-nav {
-  position: relative;
-  display: inline-grid;
-  grid-template-columns: repeat(4, minmax(180px, 260px));
-  gap: 16px;
-  padding: 6px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background-color: var(--surface);
-}
-
-.lp-nav-indicator {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  height: calc(100% - 12px);
-  border-radius: var(--radius-pill);
-  background-color: var(--primary);
-  border: 1px solid var(--border);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.lp-nav-btn {
-  position: relative;
-  z-index: 1;
-  border: none;
-  background: transparent;
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  padding: 12px 20px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.2s ease;
-}
-
-.lp-nav-btn:hover {
-  color: var(--text);
-}
-
-.lp-nav-btn:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
-}
-
-/* Scroll Track */
+/* Top spacing clears the unified sticky pill bar */
 .lp-scroll-track {
   position: relative;
   z-index: 1;

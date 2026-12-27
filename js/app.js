@@ -1,7 +1,7 @@
 /**
  * js/app.js
- * Main view switcher (Map / Floor / Timetable / Live Share).
- * Uses floating pin bubble in mapView.js; opens mech-prototype.html in same tab for MECH.
+ * Phase 7C: Unified persistent sliding pill nav + main view switcher
+ * (Overview / Map / Floor / Timetable / Live Share).
  */
 
 import { initMapView } from './mapView.js';
@@ -9,6 +9,7 @@ import { openBlockFloorView } from './floorView.js';
 import { initLiveLocation } from './liveLocation.js';
 import { initTimetable } from './timetable.js';
 
+const landingView = document.getElementById('view-landing');
 const viewSections = {
   map: document.getElementById('view-map'),
   floor: document.getElementById('view-floor'),
@@ -16,13 +17,45 @@ const viewSections = {
   live: document.getElementById('view-live'),
 };
 
-const navButtons = document.querySelectorAll('.nav-tab[data-view]');
+const navContainer = document.getElementById('unified-nav');
+const navSlider = document.getElementById('nav-slider');
+const navButtons = Array.from(document.querySelectorAll('.unified-nav-btn[data-nav]'));
 const filterButtons = document.querySelectorAll('.filter-chip[data-filter]');
 const mapStage = document.getElementById('map-stage');
 
 let mapController = null;
+let currentNavKey = 'landing';
+
+function positionSlider(targetBtn) {
+  if (!navSlider || !targetBtn) return;
+  navSlider.style.width = `${targetBtn.offsetWidth}px`;
+  navSlider.style.transform = `translateX(${targetBtn.offsetLeft - 6}px)`;
+}
+
+function updateNavUI(activeKey) {
+  currentNavKey = activeKey;
+  let activeBtn = navButtons[0];
+  navButtons.forEach((btn) => {
+    const isActive = btn.dataset.nav === activeKey;
+    btn.classList.toggle('is-active', isActive);
+    btn.setAttribute('aria-selected', String(isActive));
+    if (isActive) activeBtn = btn;
+  });
+  positionSlider(activeBtn);
+}
 
 function switchView(targetView) {
+  if (targetView === 'landing') {
+    document.body.classList.add('is-landing-active');
+    if (landingView) landingView.hidden = false;
+    updateNavUI('landing');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return;
+  }
+
+  document.body.classList.remove('is-landing-active');
+  if (landingView) landingView.hidden = true;
+
   Object.entries(viewSections).forEach(([key, section]) => {
     if (!section) return;
     const isActive = key === targetView;
@@ -30,16 +63,13 @@ function switchView(targetView) {
     section.classList.toggle('is-active', isActive);
   });
 
-  navButtons.forEach((btn) => {
-    const isActive =
-      btn.dataset.view === targetView || (targetView === 'floor' && btn.dataset.view === 'map');
-    btn.classList.toggle('is-active', isActive);
-    btn.setAttribute('aria-selected', String(isActive));
-  });
+  const navKey = targetView === 'floor' ? 'map' : targetView;
+  updateNavUI(navKey);
 
   if (targetView !== 'map' && mapController) {
     mapController.clearSelection();
   }
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function openMechPrototype() {
@@ -80,15 +110,27 @@ function handleOpenFloorPlan(block) {
   });
 }
 
-// Bind tab navigation
+// Expose global hook for landing.js CTA ("Enter Navigator")
+window.rnsitNavigate = switchView;
+
+// Bind unified pill nav clicks
 navButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
-    const target = btn.dataset.view;
-    if (target && viewSections[target]) {
-      switchView(target);
-    }
+    const target = btn.dataset.nav;
+    if (target) switchView(target);
   });
 });
+
+// Recalculate slider on resize so it stays aligned across viewports
+window.addEventListener('resize', () => {
+  const activeBtn = navButtons.find((b) => b.dataset.nav === currentNavKey) || navButtons[0];
+  positionSlider(activeBtn);
+});
+
+// Initialize starting view on Overview (landing)
+document.body.classList.add('is-landing-active');
+if (landingView) landingView.hidden = false;
+requestAnimationFrame(() => updateNavUI('landing'));
 
 // Initialize Map View
 mapController = await initMapView({

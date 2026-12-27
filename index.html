@@ -13,7 +13,18 @@
   <link rel="stylesheet" href="css/landing.css" />
 </head>
 <body>
-  <!-- Phase 7A: Vintage Cartographic Landing Page -->
+  <!-- Phase 7C: Single Unified Persistent Sliding Pill Top Bar -->
+  <header class="unified-header">
+    <nav id="unified-nav" class="unified-pill-nav" aria-label="Primary navigation">
+      <span id="nav-slider" class="nav-slider" aria-hidden="true"></span>
+      <button class="unified-nav-btn is-active" type="button" data-nav="landing" aria-selected="true">Overview</button>
+      <button class="unified-nav-btn" type="button" data-nav="map" aria-selected="false">Map</button>
+      <button class="unified-nav-btn" type="button" data-nav="timetable" aria-selected="false">Timetable</button>
+      <button class="unified-nav-btn" type="button" data-nav="live" aria-selected="false">Live Share</button>
+    </nav>
+  </header>
+
+  <!-- Phase 7A/B: Vintage Cartographic Landing Page -->
   <section id="view-landing" class="landing-view" aria-label="RNSIT Campus Navigator Landing Page">
     <div class="lp-backdrop" aria-hidden="true"></div>
     <svg class="lp-contours" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -21,16 +32,6 @@
       <path d="M-80 420 C260 310, 520 510, 820 380 C1120 250, 1300 440, 1520 360" stroke="#967C78" stroke-width="1" />
       <path d="M-80 650 C200 540, 560 720, 900 590 C1160 490, 1340 660, 1520 600" stroke="#967C78" stroke-width="1" />
     </svg>
-
-    <header class="lp-header">
-      <nav class="lp-nav" aria-label="Landing navigation">
-        <span class="lp-nav-indicator" aria-hidden="true"></span>
-        <button class="lp-nav-btn is-active" type="button" data-lp-target="map">Explore Map</button>
-        <button class="lp-nav-btn" type="button" data-lp-target="timetable">Timetable</button>
-        <button class="lp-nav-btn" type="button" data-lp-target="live">Live Share</button>
-        <button class="lp-nav-btn" type="button" data-lp-target="map">Enter Navigator</button>
-      </nav>
-    </header>
 
     <div class="lp-scroll-track">
       <div class="lp-sticky-stage">
@@ -91,43 +92,6 @@
   </section>
 
   <div class="app-shell">
-    <header class="app-header">
-      <button id="back-to-landing" class="brand brand-btn" type="button" title="Back to Landing Page">
-        <span class="brand-badge" aria-hidden="true">R</span>
-        <div class="brand-text">
-          <h1 class="app-title">RNSIT Campus Navigator</h1>
-          <span class="app-subtitle">Phase 7 · Campus Guide</span>
-        </div>
-      </button>
-
-      <nav class="nav-tabs nav-desktop" aria-label="Primary navigation">
-        <button class="nav-tab is-active" type="button" data-view="map" aria-selected="true">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-            <line x1="8" y1="2" x2="8" y2="18"></line>
-            <line x1="16" y1="6" x2="16" y2="22"></line>
-          </svg>
-          <span>Map</span>
-        </button>
-        <button class="nav-tab" type="button" data-view="timetable" aria-selected="false">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-          <span>Timetable</span>
-        </button>
-        <button class="nav-tab" type="button" data-view="live" aria-selected="false">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 21s-6-4.35-6-10a6 6 0 1 1 12 0c0 5.65-6 10-6 10z"></path>
-            <circle cx="12" cy="11" r="2.5"></circle>
-          </svg>
-          <span>Live Share</span>
-        </button>
-      </nav>
-    </header>
-
     <main class="app-main">
       <!-- Map View -->
       <section id="view-map" class="view is-active" aria-label="Campus Map">
@@ -222,34 +186,6 @@
         </div>
       </section>
     </main>
-
-    <!-- Bottom Tab Bar (Mobile) -->
-    <nav class="nav-tabs nav-mobile" aria-label="Primary navigation">
-      <button class="nav-tab is-active" type="button" data-view="map" aria-selected="true">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-          <line x1="8" y1="2" x2="8" y2="18"></line>
-          <line x1="16" y1="6" x2="16" y2="22"></line>
-        </svg>
-        <span>Map</span>
-      </button>
-      <button class="nav-tab" type="button" data-view="timetable" aria-selected="false">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-          <line x1="16" y1="2" x2="16" y2="6"></line>
-          <line x1="8" y1="2" x2="8" y2="6"></line>
-          <line x1="3" y1="10" x2="21" y2="10"></line>
-        </svg>
-        <span>Timetable</span>
-      </button>
-      <button class="nav-tab" type="button" data-view="live" aria-selected="false">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 21s-6-4.35-6-10a6 6 0 1 1 12 0c0 5.65-6 10-6 10z"></path>
-          <circle cx="12" cy="11" r="2.5"></circle>
-        </svg>
-        <span>Live Share</span>
-      </button>
-    </nav>
   </div>
 
   <!-- Block Info Drawer Backdrop -->

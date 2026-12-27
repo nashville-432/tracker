@@ -1,19 +1,16 @@
 /**
  * js/landing.js
- * Phase 7B: Vintage cartographic scroll-driven landing page controller.
+ * Phase 7C: Vintage cartographic scroll-driven landing page controller.
+ * - Uses the shared unified pill bar via window.rnsitNavigate(...)
  * - Rotates ONLY the inner .map-inner layer (outer frame & label stay upright)
  * - Expands map container rightward while hiding "Scroll to Orient" on scroll
  * - Shows strictly ONE feature block at a time in the left slot
- * - Wires #back-to-landing click handler to return from the main app
  */
 
 (function initLandingPage() {
   const landingView = document.getElementById('view-landing');
   if (!landingView) return;
 
-  const nav = landingView.querySelector('.lp-nav');
-  const indicator = landingView.querySelector('.lp-nav-indicator');
-  const navButtons = Array.from(landingView.querySelectorAll('.lp-nav-btn'));
   const scrollTrack = landingView.querySelector('.lp-scroll-track');
   const stageGrid = landingView.querySelector('.lp-stage-grid');
   const mapInner = landingView.querySelector('#lp-map-inner');
@@ -26,11 +23,6 @@
   const storyBlocks = Array.from(landingView.querySelectorAll('.lp-story-block'));
   const ctaBar = landingView.querySelector('#lp-cta-bar');
   const enterCta = landingView.querySelector('#lp-enter-cta');
-  const backToLandingBtn = document.getElementById('back-to-landing');
-
-  // Activate landing mode on load
-  document.body.classList.add('is-landing-active');
-  landingView.hidden = false;
 
   // Gracefully hide broken map image and keep parchment grid fallback
   if (mapImg && mapFallback) {
@@ -48,55 +40,12 @@
     }
   }
 
-  // Fluid sliding indicator for desktop pill nav
-  function moveIndicator(activeBtn) {
-    if (!nav || !indicator || !activeBtn) return;
-    navButtons.forEach((btn) => {
-      btn.classList.toggle('is-active', btn === activeBtn);
-      btn.setAttribute('aria-pressed', String(btn === activeBtn));
-    });
-    const navRect = nav.getBoundingClientRect();
-    const btnRect = activeBtn.getBoundingClientRect();
-    indicator.style.width = `${btnRect.width}px`;
-    indicator.style.transform = `translateX(${btnRect.left - navRect.left - 6}px)`;
-  }
-
-  function enterApp(targetView = 'map') {
-    document.body.classList.remove('is-landing-active');
-    landingView.hidden = true;
-    const appTab = document.querySelector(`.app-header .nav-tab[data-view="${targetView}"]`);
-    if (appTab) {
-      appTab.click();
-    }
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }
-
-  function returnToLanding() {
-    document.body.classList.add('is-landing-active');
-    landingView.hidden = false;
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    requestAnimationFrame(() => {
-      moveIndicator(navButtons[0]);
-      updateOnScroll();
-    });
-  }
-
-  navButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      moveIndicator(btn);
-      const action = btn.dataset.lpTarget;
-      if (action === 'map' || action === 'timetable' || action === 'live') {
-        enterApp(action);
+  if (enterCta) {
+    enterCta.addEventListener('click', () => {
+      if (typeof window.rnsitNavigate === 'function') {
+        window.rnsitNavigate('map');
       }
     });
-  });
-
-  if (enterCta) {
-    enterCta.addEventListener('click', () => enterApp('map'));
-  }
-
-  if (backToLandingBtn) {
-    backToLandingBtn.addEventListener('click', returnToLanding);
   }
 
   // Compass ring dash length setup (zero text elements)
@@ -174,15 +123,7 @@
   }
 
   window.addEventListener('scroll', requestTick, { passive: true });
-  window.addEventListener('resize', () => {
-    const active = navButtons.find((b) => b.classList.contains('is-active')) || navButtons[0];
-    moveIndicator(active);
-    requestTick();
-  });
+  window.addEventListener('resize', requestTick);
 
-  // Initial paint
-  requestAnimationFrame(() => {
-    moveIndicator(navButtons[0]);
-    updateOnScroll();
-  });
+  requestAnimationFrame(updateOnScroll);
 })();
