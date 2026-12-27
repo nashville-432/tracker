@@ -1,0 +1,49 @@
+/* ==========================================================================
+   RNSIT Campus Navigator — Unified Theme Tokens (Single Source of Truth)
+   Edit the hex codes below to update the landing page AND all app tabs together.
+   ========================================================================== */
+
+:root {
+  --bg: #F3E1C0;            /* Page background (vintage parchment) */
+  --surface: #F7EAD0;       /* Card surface (lighter parchment) */
+  --surface-muted: #E9D4AE; /* Muted secondary surface / table headers */
+  --surface-alt: #AA9378;   /* Light brown structural accent tone */
+
+  --primary: #A9C5BD;       /* Primary accent (active nav pill, pins, CTAs, compass ring) */
+  --primary-hover: #9BB3AC; /* Secondary accent (hover states & secondary buttons) */
+  --primary-soft: #DCE8E4;  /* Soft tint of primary accent */
+
+  --border: #967C78;        /* Borders, hairline frames, contour/grid lines */
+  --text: #3A2F2D;          /* Text ink (high contrast on parchment >= 4.5:1) */
+  --text-muted: #594946;    /* Muted secondary ink */
+
+  --pin-priority-bg: #A9C5BD;
+  --pin-priority-text: #3A2F2D;
+  --pin-priority-ring: rgba(169, 197, 189, 0.42);
+
+  --pin-standard-bg: #F7EAD0;
+  --pin-standard-text: #3A2F2D;
+  --pin-standard-border: #967C78;
+
+  --grid-line: rgba(150, 124, 120, 0.16);
+  --grid-line-major: rgba(150, 124, 120, 0.28);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(58, 47, 45, 0.08);
+  --shadow-md: 0 4px 14px rgba(58, 47, 45, 0.12);
+  --shadow-lg: 0 10px 26px rgba(58, 47, 45, 0.16);
+
+  --header-h: 60px;
+  --mobile-nav-h: 64px;
+  --font-sans: "Inter", "Roboto", system-ui, -apple-system, sans-serif;
+
+  --z-map-pin: 10;
+  --z-map-pin-active: 20;
+  --z-header: 30;
+  --z-backdrop: 40;
+  --z-drawer: 50;
+}

@@ -1,0 +1,488 @@
+/* ==========================================================================
+   RNSIT Campus Navigator — Phase 7B: Vintage Cartographic Landing Page
+   Consumes ALL palette, font, and radius tokens from css/theme.css.
+   ========================================================================== */
+
+body.is-landing-active {
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+body.is-landing-active .app-shell {
+  display: none;
+}
+
+.landing-view {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.landing-view[hidden] {
+  display: none;
+}
+
+/* Subtle vintage cartographic linework backdrop */
+.lp-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.lp-contours {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+}
+
+/* Top Pill Navigation Bar */
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 20px 24px 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.lp-nav {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(4, minmax(180px, 260px));
+  gap: 16px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.lp-nav-indicator {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  height: calc(100% - 12px);
+  border-radius: var(--radius-pill);
+  background-color: var(--primary);
+  border: 1px solid var(--border);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lp-nav-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.lp-nav-btn:hover {
+  color: var(--text);
+}
+
+.lp-nav-btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Scroll Track */
+.lp-scroll-track {
+  position: relative;
+  z-index: 1;
+  height: 360vh;
+}
+
+.lp-sticky-stage {
+  position: sticky;
+  top: 84px;
+  min-height: calc(100vh - 104px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px clamp(20px, 4vw, 56px);
+  box-sizing: border-box;
+}
+
+/* Main Grid: Flanking text + centered/right-expanding map frame */
+.lp-stage-grid {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(320px, 1fr) minmax(220px, 300px);
+  align-items: center;
+  gap: clamp(20px, 3vw, 36px);
+  transition: grid-template-columns 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Once scrolling starts, collapse right column and expand map rightward */
+.lp-stage-grid.is-expanded {
+  grid-template-columns: minmax(260px, 340px) minmax(420px, 1fr) 0fr;
+}
+
+/* Auto-resizing editorial text panels */
+.lp-panel {
+  height: auto;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  transition: opacity 0.3s ease, transform 0.35s ease, border-color 0.25s ease;
+}
+
+.lp-panel-title {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.lp-panel-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.lp-highlight {
+  background-image: linear-gradient(transparent 62%, var(--primary) 62%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.35s ease;
+}
+
+.lp-panel.is-highlighted .lp-highlight {
+  background-size: 100% 100%;
+}
+
+/* Hide right-side "Scroll to Orient" card smoothly on scroll */
+#lp-hero-right.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(18px);
+  pointer-events: none;
+  padding: 0;
+  border-width: 0;
+  overflow: hidden;
+}
+
+/* Left Feature Slot: STRICTLY ONE visible card at any scroll step */
+.lp-left-col {
+  position: relative;
+  min-height: 180px;
+  display: grid;
+  align-items: center;
+}
+
+.lp-left-col > #lp-hero-left,
+.lp-left-col > .lp-story-block {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+}
+
+.lp-left-col > #lp-hero-left.is-visible,
+.lp-left-col > .lp-story-block.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.lp-story-block {
+  height: auto;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+}
+
+.lp-story-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.lp-story-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* Center / Expanding Map Frame + Minimalist Zero-Text Compass Ring */
+.lp-map-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-stage-grid.is-expanded .lp-map-shell {
+  max-width: 100%;
+}
+
+.lp-compass-ring {
+  position: absolute;
+  inset: -22px;
+  width: calc(100% + 44px);
+  height: calc(100% + 44px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lp-compass-track {
+  fill: none;
+  stroke: var(--grid-line-major);
+  stroke-width: 1.5;
+}
+
+.lp-compass-progress {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+/* Outer frame stays completely upright & unrotated */
+.lp-map-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 58vh;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-stage-grid.is-expanded .lp-map-frame {
+  aspect-ratio: 16 / 10;
+}
+
+/* ONLY the inner map layer rotates 180 degrees */
+.map-inner {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  will-change: transform;
+}
+
+.lp-map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lp-map-fallback {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+/* Pill label sits OUTSIDE .map-inner so it stays upright */
+.lp-map-fallback-note {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Entrance Pin dropped after 180-degree rotation */
+.lp-entrance-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary);
+  border: 2px solid var(--text);
+  transform: translate(-50%, -140%) scale(0);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.lp-entrance-pin.is-visible {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+/* Final CTA Banner inside Stage */
+.lp-cta-bar {
+  width: 100%;
+  max-width: 680px;
+  margin: 28px auto 0;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background-color: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+}
+
+.lp-cta-bar.is-ready {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.lp-cta-heading {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.lp-cta-btn {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background-color: var(--primary);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 26px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.lp-cta-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.lp-cta-btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .lp-nav {
+    grid-template-columns: repeat(2, minmax(150px, 220px));
+    border-radius: 24px;
+    gap: 8px;
+  }
+
+  .lp-nav-indicator {
+    display: none;
+  }
+
+  .lp-nav-btn.is-active {
+    background-color: var(--primary);
+    border: 1px solid var(--border);
+  }
+
+  .lp-stage-grid,
+  .lp-stage-grid.is-expanded {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .lp-map-shell {
+    order: -1;
+    max-width: 100%;
+  }
+
+  .lp-compass-ring {
+    inset: -14px;
+    width: calc(100% + 28px);
+    height: calc(100% + 28px);
+  }
+}
+
+@media (max-width: 560px) {
+  .lp-header {
+    padding: 14px 12px 8px;
+  }
+
+  .lp-nav {
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lp-nav-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .lp-cta-bar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .lp-cta-btn {
+    width: 100%;
+  }
+}

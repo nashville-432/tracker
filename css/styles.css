@@ -1,49 +1,7 @@
 /* ==========================================================================
-   RNSIT Campus Navigator — Phase 1 Styles
-   Variable-driven (:root) for effortless restyling in Phase 7.
+   RNSIT Campus Navigator — Main App Styles
+   Consumes all :root palette, font, and radius tokens from css/theme.css.
    ========================================================================== */
-
-:root {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-muted: #eef1f5;
-  --border: #d9dfe8;
-  --text: #161c24;
-  --text-muted: #5a6676;
-
-  --primary: #1d4ed8;
-  --primary-hover: #1e40af;
-  --primary-soft: #e8efff;
-
-  --pin-priority-bg: #1d4ed8;
-  --pin-priority-text: #ffffff;
-  --pin-priority-ring: rgba(29, 78, 216, 0.25);
-
-  --pin-standard-bg: #ffffff;
-  --pin-standard-text: #1f2937;
-  --pin-standard-border: #9aa5b5;
-
-  --grid-line: rgba(90, 102, 118, 0.14);
-  --grid-line-major: rgba(90, 102, 118, 0.24);
-
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-pill: 999px;
-
-  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08);
-  --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.12);
-  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.18);
-
-  --header-h: 60px;
-  --mobile-nav-h: 64px;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --z-map-pin: 10;
-  --z-map-pin-active: 20;
-  --z-header: 30;
-  --z-backdrop: 40;
-  --z-drawer: 50;
-}
 
 *,
 *::before,
@@ -102,12 +60,28 @@ button {
   gap: 10px;
 }
 
+.brand-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.brand-btn:hover {
+  background: var(--surface-muted);
+}
+
 .brand-badge {
   width: 34px;
   height: 34px;
   border-radius: var(--radius-md);
   background: var(--primary);
-  color: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border);
   font-weight: 700;
   font-size: 16px;
   display: grid;

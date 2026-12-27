@@ -4,19 +4,101 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RNSIT Campus Navigator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+  <link rel="stylesheet" href="css/theme.css" />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/landing.css" />
 </head>
 <body>
+  <!-- Phase 7A: Vintage Cartographic Landing Page -->
+  <section id="view-landing" class="landing-view" aria-label="RNSIT Campus Navigator Landing Page">
+    <div class="lp-backdrop" aria-hidden="true"></div>
+    <svg class="lp-contours" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-80 220 C220 120, 460 320, 760 200 C1080 70, 1280 250, 1520 160" stroke="#967C78" stroke-width="1" />
+      <path d="M-80 420 C260 310, 520 510, 820 380 C1120 250, 1300 440, 1520 360" stroke="#967C78" stroke-width="1" />
+      <path d="M-80 650 C200 540, 560 720, 900 590 C1160 490, 1340 660, 1520 600" stroke="#967C78" stroke-width="1" />
+    </svg>
+
+    <header class="lp-header">
+      <nav class="lp-nav" aria-label="Landing navigation">
+        <span class="lp-nav-indicator" aria-hidden="true"></span>
+        <button class="lp-nav-btn is-active" type="button" data-lp-target="map">Explore Map</button>
+        <button class="lp-nav-btn" type="button" data-lp-target="timetable">Timetable</button>
+        <button class="lp-nav-btn" type="button" data-lp-target="live">Live Share</button>
+        <button class="lp-nav-btn" type="button" data-lp-target="map">Enter Navigator</button>
+      </nav>
+    </header>
+
+    <div class="lp-scroll-track">
+      <div class="lp-sticky-stage">
+        <div class="lp-stage-grid">
+          <!-- Left Flanking Intro + 3 Sequential Feature Blocks -->
+          <div class="lp-left-col">
+            <div id="lp-hero-left" class="lp-panel is-highlighted">
+              <h1 class="lp-panel-title"><span class="lp-highlight">RNSIT Campus Navigator</span></h1>
+              <p class="lp-panel-body">A direct field guide to campus blocks, floor plans, class schedules, and live peer locations.</p>
+            </div>
+
+            <div class="lp-story-block is-active" data-story="0">
+              <h2 class="lp-story-title">Main Entrance &amp; Campus Overview</h2>
+              <p class="lp-story-desc">Start at the north-oriented map with all 22 uppercase block codes and hover-to-preview pins.</p>
+            </div>
+
+            <div class="lp-story-block" data-story="1">
+              <h2 class="lp-story-title">Mechanical Block (MECH) — Indoor Plans &amp; 360°</h2>
+              <p class="lp-story-desc">Browse floor layouts, labs, washrooms, and 360° corridor views right inside the browser.</p>
+            </div>
+
+            <div class="lp-story-block" data-story="2">
+              <h2 class="lp-story-title">Auditorium &amp; Food Court (AUDI / FC)</h2>
+              <p class="lp-story-desc">Filter campus amenities and toggle well-lit Night-Safety walkways after evening classes.</p>
+            </div>
+          </div>
+
+          <!-- Center Rotating Map Frame + Minimalist Zero-Text Compass Ring -->
+          <div class="lp-map-shell">
+            <svg class="lp-compass-ring" viewBox="0 0 240 240" aria-hidden="true">
+              <circle class="lp-compass-track" cx="120" cy="120" r="114"></circle>
+              <circle class="lp-compass-progress" cx="120" cy="120" r="114"></circle>
+            </svg>
+
+            <div id="lp-map-frame" class="lp-map-frame">
+              <div id="lp-map-inner" class="map-inner">
+                <div id="lp-map-fallback" class="lp-map-fallback"></div>
+                <img id="lp-map-image" class="lp-map-image" src="assets/campus-map.png" alt="RNSIT Campus Map overview" hidden />
+              </div>
+              <span class="lp-map-fallback-note">RNSIT Campus Map · North Up</span>
+              <span id="lp-entrance-pin" class="lp-entrance-pin" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <!-- Right Flanking Summary -->
+          <div id="lp-hero-right" class="lp-panel">
+            <h2 class="lp-panel-title"><span class="lp-highlight">Scroll to Orient</span></h2>
+            <p class="lp-panel-body">As you scroll, the map rotates 180° toward the main entrance and highlights key campus zones before opening the CY-focused navigator.</p>
+          </div>
+        </div>
+
+        <div id="lp-cta-bar" class="lp-cta-bar">
+          <h2 class="lp-cta-heading">Let's walk through our campus</h2>
+          <button id="lp-enter-cta" class="lp-cta-btn" type="button">Enter Navigator</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="app-shell">
     <header class="app-header">
-      <div class="brand">
+      <button id="back-to-landing" class="brand brand-btn" type="button" title="Back to Landing Page">
         <span class="brand-badge" aria-hidden="true">R</span>
         <div class="brand-text">
           <h1 class="app-title">RNSIT Campus Navigator</h1>
-          <span class="app-subtitle">Phase 6 · 3D Exterior &amp; Night-Safety</span>
+          <span class="app-subtitle">Phase 7 · Campus Guide</span>
         </div>
-      </div>
+      </button>
 
       <nav class="nav-tabs nav-desktop" aria-label="Primary navigation">
         <button class="nav-tab is-active" type="button" data-view="map" aria-selected="true">
@@ -52,7 +134,6 @@
         <div class="map-toolbar">
           <div class="filter-bar" role="group" aria-label="Filter campus blocks">
             <button class="filter-chip is-active" type="button" data-filter="all">All</button>
-            <button class="filter-chip" type="button" data-filter="priority">Priority</button>
             <button class="filter-chip" type="button" data-filter="academic">Academic</button>
             <button class="filter-chip" type="button" data-filter="amenities">Amenities</button>
             <button id="night-safety-toggle" class="filter-chip night-safety-btn" type="button" aria-pressed="false">Night-Safety</button>
@@ -268,5 +349,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
   <script type="module" src="js/app.js"></script>
+  <script src="js/landing.js"></script>
 </body>
 </html>
