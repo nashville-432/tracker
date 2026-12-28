@@ -112,6 +112,14 @@ function handleOpenFloorPlan(block) {
     openEmbeddedPrototype('CY', 'Cybersecurity Block', './cy-prototype.html');
     return;
   }
+  if (block.code === 'ADM') {
+    openEmbeddedPrototype('ADM', 'Admin Block', './admin-prototype.html');
+    return;
+  }
+  if (block.code === 'AUDI' || block.code === 'LIB' || block.code === 'FC') {
+    openEmbeddedPrototype(block.code, block.name || block.code, './audi-prototype.html');
+    return;
+  }
   openBlockFloorView(block.code, {
     container: viewSections.floor,
     onBack: () => switchView('map'),
@@ -153,7 +161,14 @@ initLiveLocation();
 // Initialize Timetable Sync (Phase 5)
 initTimetable({
   onLocate: ({ blockCode }) => {
-    if (blockCode === 'MECH' || blockCode === 'CY' || blockCode === 'ADM') {
+    if (
+      blockCode === 'MECH' ||
+      blockCode === 'CY' ||
+      blockCode === 'ADM' ||
+      blockCode === 'AUDI' ||
+      blockCode === 'LIB' ||
+      blockCode === 'FC'
+    ) {
       handleOpenFloorPlan({ code: blockCode });
     } else {
       switchView('map');

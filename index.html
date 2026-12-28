@@ -38,57 +38,32 @@
 
     <div class="lp-scroll-track">
       <div class="lp-sticky-stage">
-        <div class="lp-stage-grid">
-          <!-- Left Flanking Intro + 3 Sequential Feature Blocks -->
-          <div class="lp-left-col">
-            <div id="lp-hero-left" class="lp-panel is-highlighted">
+        <div class="lp-center-ring-wrap">
+          <svg class="lp-compass-ring" viewBox="0 0 240 240" aria-hidden="true">
+            <circle class="lp-compass-track" cx="120" cy="120" r="114"></circle>
+            <circle class="lp-compass-progress" cx="120" cy="120" r="114"></circle>
+          </svg>
+
+          <div class="lp-center-content">
+            <div id="lp-hero-left" class="lp-ring-card is-visible is-highlighted">
               <h1 class="lp-panel-title"><span class="lp-highlight">RNSIT Campus Navigator</span></h1>
-              <p class="lp-panel-body">A direct field guide to campus blocks, floor plans, class schedules, and live
-                peer locations.</p>
+              <p class="lp-panel-body">A direct field guide to campus blocks, floor plans, class schedules, and live peer locations.</p>
             </div>
 
-            <div class="lp-story-block is-active" data-story="0">
-              <h2 class="lp-story-title">Main Entrance &amp; Campus Overview</h2>
-              <p class="lp-story-desc">Start at the north-oriented map with all 22 uppercase block codes and
-                hover-to-preview pins.</p>
+            <div class="lp-story-block lp-ring-card" data-story="0">
+              <h2 class="lp-story-title">Interactive 3D &amp; Floor Plans</h2>
+              <p class="lp-story-desc">Orbit 3D exterior views and explore detailed indoor layouts with room search and walking paths for selected blocks.</p>
             </div>
 
-            <div class="lp-story-block" data-story="1">
-              <h2 class="lp-story-title">Mechanical Block (MECH) — Indoor Plans &amp; 360°</h2>
-              <p class="lp-story-desc">Browse floor layouts, labs, washrooms, and 360° corridor views right inside the
-                browser.</p>
+            <div class="lp-story-block lp-ring-card" data-story="1">
+              <h2 class="lp-story-title">Smart Timetable Lookup</h2>
+              <p class="lp-story-desc">Check your current or next class in real time and jump straight from your schedule to the right block on the map.</p>
             </div>
 
-            <div class="lp-story-block" data-story="2">
-              <h2 class="lp-story-title">Auditorium &amp; Food Court (AUDI / FC)</h2>
-              <p class="lp-story-desc">Filter campus amenities and toggle well-lit Night-Safety walkways after evening
-                classes.</p>
+            <div class="lp-story-block lp-ring-card" data-story="2">
+              <h2 class="lp-story-title">Live Location Sharing</h2>
+              <p class="lp-story-desc">Share a session code with friends to see one another on the OpenStreetMap campus view in real time.</p>
             </div>
-          </div>
-
-          <!-- Center Rotating Map Frame + Minimalist Zero-Text Compass Ring -->
-          <div class="lp-map-shell">
-            <svg class="lp-compass-ring" viewBox="0 0 240 240" aria-hidden="true">
-              <circle class="lp-compass-track" cx="120" cy="120" r="114"></circle>
-              <circle class="lp-compass-progress" cx="120" cy="120" r="114"></circle>
-            </svg>
-
-            <div id="lp-map-frame" class="lp-map-frame">
-              <div id="lp-map-inner" class="map-inner">
-                <div id="lp-map-fallback" class="lp-map-fallback"></div>
-                <img id="lp-map-image" class="lp-map-image" src="assets/campus-map.jpeg" alt="RNSIT Campus Map overview"
-                  hidden />
-              </div>
-              <span class="lp-map-fallback-note">RNSIT Campus Map · North Up</span>
-              <span id="lp-entrance-pin" class="lp-entrance-pin" aria-hidden="true"></span>
-            </div>
-          </div>
-
-          <!-- Right Flanking Summary -->
-          <div id="lp-hero-right" class="lp-panel">
-            <h2 class="lp-panel-title"><span class="lp-highlight">Scroll to Orient</span></h2>
-            <p class="lp-panel-body">As you scroll, the map rotates 180° toward the main entrance and highlights key
-              campus zones before opening the CY-focused navigator.</p>
           </div>
         </div>
 
@@ -109,13 +84,11 @@
             <button class="filter-chip is-active" type="button" data-filter="all">All</button>
             <button class="filter-chip" type="button" data-filter="academic">Academic</button>
             <button class="filter-chip" type="button" data-filter="amenities">Amenities</button>
-            <button id="night-safety-toggle" class="filter-chip night-safety-btn" type="button"
-              aria-pressed="false">Night-Safety</button>
           </div>
           <div class="map-legend" aria-label="Pin legend">
             <span class="legend-item">
               <span class="legend-dot legend-priority"></span>
-              <span>Interactive (CY, MECH, ADM)</span>
+              <span>Interactive (CY, MECH, ADM, FC)</span>
             </span>
             <span class="legend-item">
               <span class="legend-dot legend-standard"></span>

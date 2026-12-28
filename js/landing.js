@@ -1,10 +1,10 @@
 /**
  * js/landing.js
- * Phase 7C: Vintage cartographic scroll-driven landing page controller.
- * - Uses the shared unified pill bar via window.rnsitNavigate(...)
- * - Rotates ONLY the inner .map-inner layer (outer frame & label stay upright)
- * - Expands map container rightward while hiding "Scroll to Orient" on scroll
- * - Shows strictly ONE feature block at a time in the left slot
+ * Centered circular compass ring landing page controller.
+ * - Keeps the compass ring centered throughout the entire scroll
+ * - Cycles strictly ONE feature card inside the ring per scroll segment
+ * - Animates the compass ring progress stroke-dashoffset
+ * - Wires the "Enter Navigator" CTA into window.rnsitNavigate('map')
  */
 
 (function initLandingPage() {
@@ -12,33 +12,11 @@
   if (!landingView) return;
 
   const scrollTrack = landingView.querySelector('.lp-scroll-track');
-  const stageGrid = landingView.querySelector('.lp-stage-grid');
-  const mapInner = landingView.querySelector('#lp-map-inner');
-  const mapImg = landingView.querySelector('#lp-map-image');
-  const mapFallback = landingView.querySelector('#lp-map-fallback');
-  const entrancePin = landingView.querySelector('#lp-entrance-pin');
   const compassProgress = landingView.querySelector('.lp-compass-progress');
   const heroLeft = landingView.querySelector('#lp-hero-left');
-  const heroRight = landingView.querySelector('#lp-hero-right');
   const storyBlocks = Array.from(landingView.querySelectorAll('.lp-story-block'));
   const ctaBar = landingView.querySelector('#lp-cta-bar');
   const enterCta = landingView.querySelector('#lp-enter-cta');
-
-  // Gracefully hide broken map image and keep parchment grid fallback
-  if (mapImg && mapFallback) {
-    mapImg.addEventListener('load', () => {
-      mapFallback.hidden = true;
-      mapImg.hidden = false;
-    });
-    mapImg.addEventListener('error', () => {
-      mapImg.hidden = true;
-      mapFallback.hidden = false;
-    });
-    if (mapImg.complete && mapImg.naturalWidth > 0) {
-      mapFallback.hidden = true;
-      mapImg.hidden = false;
-    }
-  }
 
   if (enterCta) {
     enterCta.addEventListener('click', () => {
@@ -48,7 +26,6 @@
     });
   }
 
-  // Compass ring dash length setup (zero text elements)
   let ringLength = 1000;
   if (compassProgress && typeof compassProgress.getTotalLength === 'function') {
     ringLength = compassProgress.getTotalLength();
@@ -56,7 +33,6 @@
     compassProgress.style.strokeDashoffset = `${ringLength}`;
   }
 
-  // Scroll-driven animation loop
   let ticking = false;
 
   function updateOnScroll() {
@@ -66,40 +42,18 @@
     const rect = scrollTrack.getBoundingClientRect();
     const maxScroll = Math.max(1, scrollTrack.offsetHeight - window.innerHeight);
     const raw = -rect.top / maxScroll;
-    const progress = Math.min(1, Math.max(0, raw));
+    const q = Math.min(1, Math.max(0, raw));
 
-    // Compass progress stroke sweep
+    // Compass ring stroke sweep
     if (compassProgress) {
-      compassProgress.style.strokeDashoffset = `${ringLength * (1 - progress)}`;
+      compassProgress.style.strokeDashoffset = `${ringLength * (1 - q)}`;
     }
 
-    // Rotate ONLY the inner map layer 180 degrees over the first 45% of scroll
-    const rotateProgress = Math.min(1, progress / 0.45);
-    const rotation = rotateProgress * 180;
-    if (mapInner) {
-      mapInner.style.transform = `rotate(${rotation.toFixed(2)}deg)`;
-    }
-
-    // Drop entrance pin once inner map has turned past halfway
-    if (entrancePin) {
-      entrancePin.classList.toggle('is-visible', rotateProgress >= 0.65);
-    }
-
-    // Rightward expansion + hide "Scroll to Orient" once scrolling begins
-    const isExpanded = progress > 0.06;
-    if (stageGrid) {
-      stageGrid.classList.toggle('is-expanded', isExpanded);
-    }
-    if (heroRight) {
-      heroRight.classList.toggle('is-hidden', isExpanded);
-      heroRight.classList.toggle('is-highlighted', !isExpanded);
-    }
-
-    // Strictly ONE visible card in the left slot at any scroll step
+    // Strictly ONE visible card inside the center ring at any scroll step
     let activeStoryIdx = -1;
-    if (progress >= 0.16 && progress < 0.42) activeStoryIdx = 0;
-    else if (progress >= 0.42 && progress < 0.68) activeStoryIdx = 1;
-    else if (progress >= 0.68) activeStoryIdx = 2;
+    if (q >= 0.16 && q < 0.44) activeStoryIdx = 0;
+    else if (q >= 0.44 && q < 0.72) activeStoryIdx = 1;
+    else if (q >= 0.72) activeStoryIdx = 2;
 
     if (heroLeft) {
       heroLeft.classList.toggle('is-visible', activeStoryIdx === -1);
@@ -109,9 +63,8 @@
       block.classList.toggle('is-active', idx === activeStoryIdx);
     });
 
-    // Final CTA reveal
     if (ctaBar) {
-      ctaBar.classList.toggle('is-ready', progress >= 0.78);
+      ctaBar.classList.toggle('is-ready', q >= 0.78);
     }
   }
 

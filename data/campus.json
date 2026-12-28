@@ -8,8 +8,8 @@
     "hasFloorMapping": true,
     "x": 68,
     "y": 48,
-    "lat": 12.90235,
-    "lng": 77.51935,
+    "lat": 12.901387,
+    "lng": 77.517570,
     "notes": "Proposed CSE-DS / Cybersecurity Block. Interactive 2D CAD & 3D exterior available."
   },
   {
@@ -21,8 +21,8 @@
     "hasFloorMapping": true,
     "x": 24,
     "y": 50,
-    "lat": 12.90225,
-    "lng": 77.51775,
+    "lat": 12.901586,
+    "lng": 77.519104,
     "notes": "Academic Block-3 (Mechanical). Interactive floor plan, 360° & 3D exterior available."
   },
   {
@@ -34,8 +34,8 @@
     "hasFloorMapping": true,
     "x": 50,
     "y": 80,
-    "lat": 12.90125,
-    "lng": 77.51860,
+    "lat": 12.902185,
+    "lng": 77.518708,
     "notes": "Main administrative block at lower front off Dr. Vishnuvardhan Road."
   },
   {
@@ -47,8 +47,8 @@
     "hasFloorMapping": false,
     "x": 60,
     "y": 64,
-    "lat": 12.90180,
-    "lng": 77.51900,
+    "lat": 12.901500,
+    "lng": 77.517865,
     "notes": "Lower ground plus G+3 floors."
   },
   {
@@ -60,8 +60,8 @@
     "hasFloorMapping": false,
     "x": 22,
     "y": 30,
-    "lat": 12.90295,
-    "lng": 77.51760,
+    "lat": 12.901000,
+    "lng": 77.518910,
     "notes": "Management studies block."
   },
   {
@@ -73,8 +73,8 @@
     "hasFloorMapping": false,
     "x": 14,
     "y": 68,
-    "lat": 12.90165,
-    "lng": 77.51735,
+    "lat": 12.900368,
+    "lng": 77.518720,
     "notes": "Pre-University College block."
   },
   {
@@ -83,25 +83,25 @@
     "category": "amenity",
     "floorsLabel": "G",
     "priority": false,
-    "hasFloorMapping": false,
+    "hasFloorMapping": true,
     "x": 48,
     "y": 20,
-    "lat": 12.90325,
-    "lng": 77.51855,
+    "lat": 12.900438,
+    "lng": 77.518235,
     "notes": "Main campus auditorium (upper-center)."
   },
   {
     "code": "FC",
     "name": "Food Court",
     "category": "amenity",
-    "floorsLabel": "G",
-    "priority": false,
-    "hasFloorMapping": false,
+    "floorsLabel": "Basement",
+    "priority": true,
+    "hasFloorMapping": true,
     "x": 40,
     "y": 28,
-    "lat": 12.90295,
-    "lng": 77.51825,
-    "notes": "Campus food court near Auditorium and Library."
+    "lat": 12.900744,
+    "lng": 77.517967,
+    "notes": "Located beneath the Auditorium (basement level) — large campus Food Court area."
   },
   {
     "code": "MA",
@@ -125,8 +125,8 @@
     "hasFloorMapping": false,
     "x": 90,
     "y": 44,
-    "lat": 12.90242,
-    "lng": 77.52020,
+    "lat": 12.901599,
+    "lng": 77.517062,
     "notes": "Boys residential hostel (far right)."
   },
   {
@@ -138,8 +138,8 @@
     "hasFloorMapping": false,
     "x": 86,
     "y": 84,
-    "lat": 12.90115,
-    "lng": 77.52005,
+    "lat": 12.902410,
+    "lng": 77.517282,
     "notes": "Girls residential hostel (bottom-right)."
   },
   {
@@ -151,8 +151,8 @@
     "hasFloorMapping": false,
     "x": 38,
     "y": 56,
-    "lat": 12.90205,
-    "lng": 77.51820,
+    "lat": 12.901680,
+    "lng": 77.517610,
     "notes": "AI & Machine Learning block."
   },
   {
@@ -164,8 +164,8 @@
     "hasFloorMapping": false,
     "x": 72,
     "y": 74,
-    "lat": 12.90148,
-    "lng": 77.51950,
+    "lat": 12.902363,
+    "lng": 77.517872,
     "notes": "Academic Block-1 (ECE, lower-right)."
   },
   {
@@ -177,8 +177,8 @@
     "hasFloorMapping": false,
     "x": 76,
     "y": 60,
-    "lat": 12.90195,
-    "lng": 77.51965,
+    "lat": 12.902007,
+    "lng": 77.517851,
     "notes": "Academic Block-2 (CS & IS / IT, right-mid)."
   },
   {
@@ -190,8 +190,8 @@
     "hasFloorMapping": false,
     "x": 18,
     "y": 76,
-    "lat": 12.90140,
-    "lng": 77.51748,
+    "lat": 12.901105,
+    "lng": 77.517379,
     "notes": "First Grade College block."
   },
   {
@@ -213,11 +213,11 @@
     "category": "amenity",
     "floorsLabel": "G+2",
     "priority": false,
-    "hasFloorMapping": false,
+    "hasFloorMapping": true,
     "x": 56,
     "y": 28,
-    "lat": 12.90298,
-    "lng": 77.51886,
+    "lat": 12.900797,
+    "lng": 77.517725,
     "notes": "Campus central library (upper-center)."
   },
   {
@@ -229,8 +229,8 @@
     "hasFloorMapping": false,
     "x": 46,
     "y": 46,
-    "lat": 12.90238,
-    "lng": 77.51848,
+    "lat": 12.901714,
+    "lng": 77.518551,
     "notes": "Open-air amphitheatre."
   },
   {
@@ -268,8 +268,8 @@
     "hasFloorMapping": false,
     "x": 62,
     "y": 80,
-    "lat": 12.90128,
-    "lng": 77.51910,
+    "lat": 12.902261,
+    "lng": 77.518058,
     "notes": "Controller of Examinations office."
   },
   {
@@ -281,8 +281,8 @@
     "hasFloorMapping": false,
     "x": 38,
     "y": 84,
-    "lat": 12.90118,
-    "lng": 77.51818,
+    "lat": 12.902336,
+    "lng": 77.518157,
     "notes": "Gym and physical education facility located in the cellar."
   }
 ]

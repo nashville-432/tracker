@@ -5,8 +5,8 @@
  */
 
 const CAMPUS_DATA_URL = 'data/campus.json';
-const RNSIT_CENTER = [12.9022, 77.5186];
-const INTERACTIVE_CODES = new Set(['CY', 'MECH', 'ADM']);
+const RNSIT_CENTER = [12.90145, 77.51810];
+const INTERACTIVE_CODES = new Set(['CY', 'MECH', 'ADM', 'AUDI', 'LIB', 'FC']);
 
 let leafletMap = null;
 let peerLayerGroup = null;
@@ -109,13 +109,12 @@ export async function initMapView({ container, filterButtons, onOpenFloorPlan })
         </div>
         <div class="pin-bubble-title">${block.name}</div>
         ${block.notes ? `<p class="pin-bubble-notes">${block.notes}</p>` : ''}
-        ${
-          isInteractive
-            ? `<div class="pin-bubble-action">
+        ${isInteractive
+        ? `<div class="pin-bubble-action">
                  <button type="button" class="btn-floor-plan btn-bubble-open">Open Floor Plan</button>
                </div>`
-            : ''
-        }
+        : ''
+      }
       </div>
     `;
   }
@@ -201,45 +200,6 @@ export async function initMapView({ container, filterButtons, onOpenFloorPlan })
     }
   });
 
-  // Night-Safety well-lit walkways overlay (hidden by default)
-  const nightCodes = ['ADM', 'LIB', 'MECH', 'CY', 'NB', 'FC', 'BH', 'GH'];
-  const blockByCode = new Map(blocks.map((b) => [b.code, b]));
-  const nightLatLngs = nightCodes
-    .map((code) => blockByCode.get(code))
-    .filter((b) => b && typeof b.lat === 'number' && typeof b.lng === 'number')
-    .map((b) => [b.lat, b.lng]);
-
-  const nightLayer = L.layerGroup();
-  L.polyline(nightLatLngs, {
-    color: '#f59e0b',
-    weight: 10,
-    opacity: 0.25,
-    lineCap: 'round',
-    lineJoin: 'round',
-  }).addTo(nightLayer);
-  L.polyline(nightLatLngs, {
-    color: '#d97706',
-    weight: 3,
-    dashArray: '8 6',
-    opacity: 0.95,
-    lineCap: 'round',
-    lineJoin: 'round',
-  }).addTo(nightLayer);
-
-  const nightToggleBtn = document.getElementById('night-safety-toggle');
-  if (nightToggleBtn) {
-    nightToggleBtn.addEventListener('click', () => {
-      const isOn = leafletMap.hasLayer(nightLayer);
-      if (isOn) {
-        leafletMap.removeLayer(nightLayer);
-      } else {
-        nightLayer.addTo(leafletMap);
-      }
-      nightToggleBtn.classList.toggle('is-active', !isOn);
-      nightToggleBtn.setAttribute('aria-pressed', String(!isOn));
-    });
-  }
-
   // Filter chips
   function applyFilter(filter) {
     blocks.forEach((block) => {
@@ -274,5 +234,10 @@ export async function initMapView({ container, filterButtons, onOpenFloorPlan })
     observer.observe(viewMapEl, { attributes: true, attributeFilter: ['hidden', 'class'] });
   }
 
+  leafletMap.on('click', (e) => {
+    console.log(`"lat": ${e.latlng.lat.toFixed(6)}, "lng": ${e.latlng.lng.toFixed(6)}`);
+  });
+
   return { clearSelection };
+
 }

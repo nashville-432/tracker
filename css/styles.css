@@ -1784,44 +1784,8 @@ button {
 }
 
 /* ==========================================================================
-   Phase 6: Night-Safety Corridors & Opaque 3D Exterior Viewer
+   Phase 6: Opaque 3D Exterior Viewer
    ========================================================================== */
-
-.night-safety-btn.is-active {
-  background: #0f172a;
-  border-color: #f59e0b;
-  color: #fde68a;
-}
-
-.night-safety-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 4;
-}
-
-.night-safety-layer[hidden] {
-  display: none;
-}
-
-.night-safety-glow {
-  fill: none;
-  stroke: rgba(245, 158, 11, 0.35);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.night-safety-path {
-  fill: none;
-  stroke: #f59e0b;
-  stroke-width: 0.7;
-  stroke-dasharray: 2 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 
 .model3d-dialog {
   max-width: 780px;

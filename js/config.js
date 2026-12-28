@@ -11,7 +11,7 @@
  * so you can test peer markers on localhost without crashing.
  */
 
-export const SUPABASE_URL = 'https://zufgvovvcffopcpndpgf.supabase.co/rest/v1/';
+export const SUPABASE_URL = 'https://zufgvovvcffopcpndpgf.supabase.co';
 export const SUPABASE_ANON_KEY = 'sb_publishable_a8K_EsSGw3_iuAPMWr3e8Q_T1QNvtH3';
 
 /**
