@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,10 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="css/theme.css" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/landing.css" />
 </head>
+
 <body>
   <!-- Phase 7C: Single Unified Persistent Sliding Pill Top Bar -->
   <header class="unified-header">
@@ -40,22 +43,26 @@
           <div class="lp-left-col">
             <div id="lp-hero-left" class="lp-panel is-highlighted">
               <h1 class="lp-panel-title"><span class="lp-highlight">RNSIT Campus Navigator</span></h1>
-              <p class="lp-panel-body">A direct field guide to campus blocks, floor plans, class schedules, and live peer locations.</p>
+              <p class="lp-panel-body">A direct field guide to campus blocks, floor plans, class schedules, and live
+                peer locations.</p>
             </div>
 
             <div class="lp-story-block is-active" data-story="0">
               <h2 class="lp-story-title">Main Entrance &amp; Campus Overview</h2>
-              <p class="lp-story-desc">Start at the north-oriented map with all 22 uppercase block codes and hover-to-preview pins.</p>
+              <p class="lp-story-desc">Start at the north-oriented map with all 22 uppercase block codes and
+                hover-to-preview pins.</p>
             </div>
 
             <div class="lp-story-block" data-story="1">
               <h2 class="lp-story-title">Mechanical Block (MECH) — Indoor Plans &amp; 360°</h2>
-              <p class="lp-story-desc">Browse floor layouts, labs, washrooms, and 360° corridor views right inside the browser.</p>
+              <p class="lp-story-desc">Browse floor layouts, labs, washrooms, and 360° corridor views right inside the
+                browser.</p>
             </div>
 
             <div class="lp-story-block" data-story="2">
               <h2 class="lp-story-title">Auditorium &amp; Food Court (AUDI / FC)</h2>
-              <p class="lp-story-desc">Filter campus amenities and toggle well-lit Night-Safety walkways after evening classes.</p>
+              <p class="lp-story-desc">Filter campus amenities and toggle well-lit Night-Safety walkways after evening
+                classes.</p>
             </div>
           </div>
 
@@ -69,7 +76,8 @@
             <div id="lp-map-frame" class="lp-map-frame">
               <div id="lp-map-inner" class="map-inner">
                 <div id="lp-map-fallback" class="lp-map-fallback"></div>
-                <img id="lp-map-image" class="lp-map-image" src="assets/campus-map.png" alt="RNSIT Campus Map overview" hidden />
+                <img id="lp-map-image" class="lp-map-image" src="assets/campus-map.jpeg" alt="RNSIT Campus Map overview"
+                  hidden />
               </div>
               <span class="lp-map-fallback-note">RNSIT Campus Map · North Up</span>
               <span id="lp-entrance-pin" class="lp-entrance-pin" aria-hidden="true"></span>
@@ -79,7 +87,8 @@
           <!-- Right Flanking Summary -->
           <div id="lp-hero-right" class="lp-panel">
             <h2 class="lp-panel-title"><span class="lp-highlight">Scroll to Orient</span></h2>
-            <p class="lp-panel-body">As you scroll, the map rotates 180° toward the main entrance and highlights key campus zones before opening the CY-focused navigator.</p>
+            <p class="lp-panel-body">As you scroll, the map rotates 180° toward the main entrance and highlights key
+              campus zones before opening the CY-focused navigator.</p>
           </div>
         </div>
 
@@ -100,12 +109,13 @@
             <button class="filter-chip is-active" type="button" data-filter="all">All</button>
             <button class="filter-chip" type="button" data-filter="academic">Academic</button>
             <button class="filter-chip" type="button" data-filter="amenities">Amenities</button>
-            <button id="night-safety-toggle" class="filter-chip night-safety-btn" type="button" aria-pressed="false">Night-Safety</button>
+            <button id="night-safety-toggle" class="filter-chip night-safety-btn" type="button"
+              aria-pressed="false">Night-Safety</button>
           </div>
           <div class="map-legend" aria-label="Pin legend">
             <span class="legend-item">
               <span class="legend-dot legend-priority"></span>
-              <span>Priority (CY, MECH, NB)</span>
+              <span>Interactive (CY, MECH, ADM)</span>
             </span>
             <span class="legend-item">
               <span class="legend-dot legend-standard"></span>
@@ -200,7 +210,8 @@
         <h2 id="drawer-title" class="drawer-title">Block Name</h2>
       </div>
       <button id="drawer-close" class="drawer-close" type="button" aria-label="Close block details">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -238,7 +249,8 @@
       <div class="pano-stage">
         <div id="pano-viewer" class="pano-viewer"></div>
         <div id="pano-fallback" class="pano-fallback" hidden>
-          <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9"></circle>
             <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -282,9 +294,11 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
   <script type="module" src="js/app.js"></script>
   <script src="js/landing.js"></script>
 </body>
+
 </html>

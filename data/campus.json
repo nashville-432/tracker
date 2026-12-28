@@ -6,9 +6,11 @@
     "floorsLabel": "G+4",
     "priority": true,
     "hasFloorMapping": true,
-    "x": 38,
-    "y": 42,
-    "notes": "Distinct layout from MECH; floor mapping planned for Phase 2."
+    "x": 68,
+    "y": 48,
+    "lat": 12.90235,
+    "lng": 77.51935,
+    "notes": "Proposed CSE-DS / Cybersecurity Block. Interactive 2D CAD & 3D exterior available."
   },
   {
     "code": "MECH",
@@ -17,20 +19,37 @@
     "floorsLabel": "B+G+3",
     "priority": true,
     "hasFloorMapping": true,
-    "x": 54,
-    "y": 48,
-    "notes": "Basement mapping pending; flagship 3D exterior planned for Phase 6."
+    "x": 24,
+    "y": 50,
+    "lat": 12.90225,
+    "lng": 77.51775,
+    "notes": "Academic Block-3 (Mechanical). Interactive floor plan, 360° & 3D exterior available."
+  },
+  {
+    "code": "ADM",
+    "name": "Admin Block",
+    "category": "admin",
+    "floorsLabel": "G+2",
+    "priority": true,
+    "hasFloorMapping": true,
+    "x": 50,
+    "y": 80,
+    "lat": 12.90125,
+    "lng": 77.51860,
+    "notes": "Main administrative block at lower front off Dr. Vishnuvardhan Road."
   },
   {
     "code": "NB",
     "name": "New IT Block",
     "category": "academic",
     "floorsLabel": "LG+G+3",
-    "priority": true,
-    "hasFloorMapping": true,
-    "x": 45,
-    "y": 60,
-    "notes": "Lower ground plus G+3 floors; floor mapping planned for Phase 2."
+    "priority": false,
+    "hasFloorMapping": false,
+    "x": 60,
+    "y": 64,
+    "lat": 12.90180,
+    "lng": 77.51900,
+    "notes": "Lower ground plus G+3 floors."
   },
   {
     "code": "MBA",
@@ -41,7 +60,9 @@
     "hasFloorMapping": false,
     "x": 22,
     "y": 30,
-    "notes": "Map-only block for Phase 1. Approximate placeholder coordinates."
+    "lat": 12.90295,
+    "lng": 77.51760,
+    "notes": "Management studies block."
   },
   {
     "code": "PUC",
@@ -51,8 +72,10 @@
     "priority": false,
     "hasFloorMapping": false,
     "x": 14,
-    "y": 45,
-    "notes": "Map-only block for Phase 1. Approximate placeholder coordinates."
+    "y": 68,
+    "lat": 12.90165,
+    "lng": 77.51735,
+    "notes": "Pre-University College block."
   },
   {
     "code": "AUDI",
@@ -61,9 +84,11 @@
     "floorsLabel": "G",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 68,
-    "y": 28,
-    "notes": "Main campus auditorium. Map-only block."
+    "x": 48,
+    "y": 20,
+    "lat": 12.90325,
+    "lng": 77.51855,
+    "notes": "Main campus auditorium (upper-center)."
   },
   {
     "code": "FC",
@@ -72,9 +97,11 @@
     "floorsLabel": "G",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 62,
-    "y": 36,
-    "notes": "Campus food court near AUDI and MA. Map-only block."
+    "x": 40,
+    "y": 28,
+    "lat": 12.90295,
+    "lng": 77.51825,
+    "notes": "Campus food court near Auditorium and Library."
   },
   {
     "code": "MA",
@@ -83,9 +110,11 @@
     "floorsLabel": "G",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 76,
-    "y": 34,
-    "notes": "Mini auditorium. Map-only block."
+    "x": 62,
+    "y": 22,
+    "lat": 12.90318,
+    "lng": 77.51908,
+    "notes": "Mini auditorium near Auditorium."
   },
   {
     "code": "BH",
@@ -94,9 +123,11 @@
     "floorsLabel": "G+4",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 84,
-    "y": 22,
-    "notes": "Boys residential hostel. Map-only block."
+    "x": 90,
+    "y": 44,
+    "lat": 12.90242,
+    "lng": 77.52020,
+    "notes": "Boys residential hostel (far right)."
   },
   {
     "code": "GH",
@@ -106,8 +137,10 @@
     "priority": false,
     "hasFloorMapping": false,
     "x": 86,
-    "y": 72,
-    "notes": "Girls residential hostel. Map-only block."
+    "y": 84,
+    "lat": 12.90115,
+    "lng": 77.52005,
+    "notes": "Girls residential hostel (bottom-right)."
   },
   {
     "code": "AI",
@@ -116,9 +149,11 @@
     "floorsLabel": "G+3",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 30,
-    "y": 55,
-    "notes": "Map-only block for Phase 1. Approximate placeholder coordinates."
+    "x": 38,
+    "y": 56,
+    "lat": 12.90205,
+    "lng": 77.51820,
+    "notes": "AI & Machine Learning block."
   },
   {
     "code": "ECE",
@@ -127,9 +162,11 @@
     "floorsLabel": "G+3",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 32,
-    "y": 70,
-    "notes": "Electronics and Communication Engineering block. Map-only."
+    "x": 72,
+    "y": 74,
+    "lat": 12.90148,
+    "lng": 77.51950,
+    "notes": "Academic Block-1 (ECE, lower-right)."
   },
   {
     "code": "IT",
@@ -138,9 +175,11 @@
     "floorsLabel": "G+3",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 52,
-    "y": 72,
-    "notes": "Information Technology block. Map-only."
+    "x": 76,
+    "y": 60,
+    "lat": 12.90195,
+    "lng": 77.51965,
+    "notes": "Academic Block-2 (CS & IS / IT, right-mid)."
   },
   {
     "code": "FGC",
@@ -150,8 +189,10 @@
     "priority": false,
     "hasFloorMapping": false,
     "x": 18,
-    "y": 65,
-    "notes": "First Grade College block. Map-only."
+    "y": 76,
+    "lat": 12.90140,
+    "lng": 77.51748,
+    "notes": "First Grade College block."
   },
   {
     "code": "COM",
@@ -160,9 +201,11 @@
     "floorsLabel": "G+2",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 20,
-    "y": 80,
-    "notes": "Commerce department block. Map-only."
+    "x": 28,
+    "y": 82,
+    "lat": 12.90122,
+    "lng": 77.51782,
+    "notes": "Commerce department block (near Canteen, bottom-left)."
   },
   {
     "code": "LIB",
@@ -171,9 +214,11 @@
     "floorsLabel": "G+2",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 48,
-    "y": 30,
-    "notes": "Campus central library. Map-only."
+    "x": 56,
+    "y": 28,
+    "lat": 12.90298,
+    "lng": 77.51886,
+    "notes": "Campus central library (upper-center)."
   },
   {
     "code": "AMPHI",
@@ -182,9 +227,11 @@
     "floorsLabel": "Open",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 64,
-    "y": 60,
-    "notes": "Open-air amphitheatre. Map-only."
+    "x": 46,
+    "y": 46,
+    "lat": 12.90238,
+    "lng": 77.51848,
+    "notes": "Open-air amphitheatre."
   },
   {
     "code": "PARK",
@@ -194,8 +241,10 @@
     "priority": false,
     "hasFloorMapping": false,
     "x": 12,
-    "y": 20,
-    "notes": "Main parking area and campus temple. Map-only."
+    "y": 22,
+    "lat": 12.90322,
+    "lng": 77.51725,
+    "notes": "Main parking area and campus temple."
   },
   {
     "code": "SIC",
@@ -204,9 +253,11 @@
     "floorsLabel": "G+2",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 72,
-    "y": 50,
-    "notes": "Student Innovation Center / Center of Excellence. Map-only."
+    "x": 74,
+    "y": 34,
+    "lat": 12.90282,
+    "lng": 77.51958,
+    "notes": "Student Innovation Center / Center of Excellence."
   },
   {
     "code": "COE",
@@ -215,20 +266,11 @@
     "floorsLabel": "G+1",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 66,
-    "y": 78,
-    "notes": "Controller of Examinations office. Map-only."
-  },
-  {
-    "code": "ADM",
-    "name": "Admin Block",
-    "category": "admin",
-    "floorsLabel": "G+2",
-    "priority": false,
-    "hasFloorMapping": false,
-    "x": 38,
-    "y": 20,
-    "notes": "Main administrative block. Map-only."
+    "x": 62,
+    "y": 80,
+    "lat": 12.90128,
+    "lng": 77.51910,
+    "notes": "Controller of Examinations office."
   },
   {
     "code": "PE",
@@ -237,8 +279,10 @@
     "floorsLabel": "Cellar",
     "priority": false,
     "hasFloorMapping": false,
-    "x": 42,
+    "x": 38,
     "y": 84,
-    "notes": "Gym and physical education facility located in the cellar. Map-only."
+    "lat": 12.90118,
+    "lng": 77.51818,
+    "notes": "Gym and physical education facility located in the cellar."
   }
 ]

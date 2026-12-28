@@ -66,34 +66,38 @@ function switchView(targetView) {
   const navKey = targetView === 'floor' ? 'map' : targetView;
   updateNavUI(navKey);
 
-  if (targetView !== 'map' && mapController) {
+  if (targetView === 'map') {
+    setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+    }, 50);
+  } else if (mapController) {
     mapController.clearSelection();
   }
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function openMechPrototype() {
+function openEmbeddedPrototype(code, title, src) {
   const container = viewSections.floor;
   if (!container) return;
 
   container.innerHTML = `
     <div class="floor-header">
-      <button type="button" class="btn-back" data-mech-back>← Back to Campus Map</button>
+      <button type="button" class="btn-back" data-proto-back>← Back to Campus Map</button>
       <div class="floor-heading">
-        <span class="drawer-code">MECH</span>
-        <h2 class="floor-title">Mechanical Block</h2>
+        <span class="drawer-code">${code}</span>
+        <h2 class="floor-title">${title}</h2>
       </div>
     </div>
     <div class="mech-iframe-wrap">
       <iframe
         class="mech-iframe"
-        src="./mech-prototype.html"
-        title="Mechanical Block Interactive Floor Plan"
+        src="${src}"
+        title="${title} Interactive Floor Plan"
       ></iframe>
     </div>
   `;
 
-  container.querySelector('[data-mech-back]')?.addEventListener('click', () => {
+  container.querySelector('[data-proto-back]')?.addEventListener('click', () => {
     switchView('map');
   });
 }
@@ -101,7 +105,11 @@ function openMechPrototype() {
 function handleOpenFloorPlan(block) {
   switchView('floor');
   if (block.code === 'MECH') {
-    openMechPrototype();
+    openEmbeddedPrototype('MECH', 'Mechanical Block', './mech-prototype.html');
+    return;
+  }
+  if (block.code === 'CY') {
+    openEmbeddedPrototype('CY', 'Cybersecurity Block', './cy-prototype.html');
     return;
   }
   openBlockFloorView(block.code, {
@@ -145,7 +153,7 @@ initLiveLocation();
 // Initialize Timetable Sync (Phase 5)
 initTimetable({
   onLocate: ({ blockCode }) => {
-    if (blockCode === 'MECH' || blockCode === 'CY' || blockCode === 'NB') {
+    if (blockCode === 'MECH' || blockCode === 'CY' || blockCode === 'ADM') {
       handleOpenFloorPlan({ code: blockCode });
     } else {
       switchView('map');

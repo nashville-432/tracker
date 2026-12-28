@@ -2,7 +2,13 @@
 
 Exact file paths, line numbers, and current user-visible text across **all** tabs, modals, and theme tokens in RNSIT Campus Navigator.
 
-> **Data Strings:** Block names, floor labels, and notes live in `data/campus.json`. Timetable sections, bell schedule, subjects, faculty, and rooms live in `data/timetables.json`. Room, utility, and 360° spot labels live in `data/blocks/MECH.json`, `data/blocks/CY.json`, and `data/blocks/NB.json`.
+> **Interactive Prototypes:** `mech-prototype.html` (`MECH`) and `cy-prototype.html` (`CY`) are embedded verbatim via same-tab `<iframe>` inside `#view-floor` with a `"← Back to Campus Map"` bar.
+>
+> **Data Summary (`data/campus.json`):** 22 uppercase block codes (`CY`, `MECH`, `ADM`, `NB`, `MBA`, `PUC`, `AUDI`, `FC`, `MA`, `BH`, `GH`, `AI`, `ECE`, `IT`, `FGC`, `COM`, `LIB`, `AMPHI`, `PARK`, `SIC`, `COE`, `PE`) positioned to match the RNS Campus Master Plan layout. Interactive (`"Open Floor Plan"` button): `MECH`, `CY`, `ADM`. All other blocks show a compact description bubble only.
+>
+> **Data Summary (`data/timetables.json`):** 4 CSE-Cybersecurity sections (`CY-3A`, `CY-3B`, `CY-5A`, `CY-7A`) on the locked 55-minute bell schedule (`S1: 09:20–10:15`, `S2: 10:15–11:10`, Short Break `11:10–11:30`, `S3: 11:30–12:25`, `S4: 12:25–13:20`, Lunch Break `13:20–14:05`, `S5: 14:05–15:00`, `S6: 15:00–15:55`, `S7: 15:55–16:50`).
+>
+> **Floor Block Schemas:** `data/blocks/MECH.json`, `data/blocks/CY.json`, `data/blocks/NB.json`.
 
 ---
 

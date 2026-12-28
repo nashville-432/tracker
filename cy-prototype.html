@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RNSIT CY Block (Architecture) — 2D CAD Floor Plans &amp; 3D Exterior</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    body { margin: 0; overflow: hidden; background-color: #f8fafc; }
+
+    .blueprint-bg {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .walking-path-line {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 0.85s linear infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    .room-group { cursor: pointer; transition: filter 0.15s ease; }
+    .room-group:hover rect.room-box {
+      filter: brightness(0.95);
+      stroke: #4f46e5 !important;
+      stroke-width: 2.5px !important;
+    }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col text-slate-800 select-none">
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 z-30 shadow-xs">
+    <div class="flex items-center gap-2.5">
+      <button id="mobileMenuBtn" aria-label="Toggle Directory"
+        class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 active:scale-95 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-tight">
+              RNSIT CY Block (Architecture)
+            </h1>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-800 uppercase tracking-wide">
+              5 Floors (G + 4)
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">2D CAD Floor Plans &amp; Interactive 3D Exterior • CY Dept (3rd &amp; 4th Floors) • FGC &amp; AIML (G–2nd)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Search Bar -->
+    <div class="relative flex-1 max-w-md min-w-[180px]">
+      <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+        fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+      </svg>
+      <input id="globalSearchInput" type="text"
+        placeholder="Search rooms (305, 306, 402, Incubation, HOD, AIML)..."
+        class="w-full pl-10 pr-9 py-2 text-xs sm:text-sm bg-slate-100 border border-transparent focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl outline-none transition" />
+      <button id="clearSearchBtn" title="Clear Search"
+        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 2D Blueprint / 3D Building Toggle -->
+    <div class="flex items-center gap-2">
+      <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 text-xs font-semibold">
+        <button id="btnView2D" class="px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition">
+          2D Blueprint
+        </button>
+        <button id="btnView3D" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
+          </svg>
+          <span>3D Building</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex overflow-hidden relative">
+
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/40 z-20 hidden lg:hidden"></div>
+
+    <!-- LEFT DIRECTORY SIDEBAR -->
+    <aside id="directorySidebar"
+      class="fixed lg:static inset-y-0 left-0 w-80 sm:w-96 bg-white border-r border-slate-200 flex flex-col z-30 transform -translate-x-full lg:translate-x-0 transition-transform duration-250 ease-out shadow-xl lg:shadow-none">
+
+      <div class="p-3.5 border-b border-slate-100">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Filter CY Block Spaces</div>
+        <div id="categoryChips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
+        <span id="directoryCountLabel" class="font-medium">Showing all spaces</span>
+        <span id="scopeBadge" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-semibold">3rd Floor (CY)</span>
+      </div>
+
+      <div id="roomListContainer" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-2"></div>
+    </aside>
+
+    <!-- RIGHT INTERACTIVE MAP & 3D VIEWPORT -->
+    <main class="flex-1 flex flex-col blueprint-bg relative overflow-hidden">
+
+      <!-- Top Overlay Bar (Floor Tabs & Legend) -->
+      <div class="px-3 sm:px-4 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2 z-10 pointer-events-none">
+        <div id="floorTabs" class="pointer-events-auto inline-flex flex-wrap gap-1 bg-white/95 backdrop-blur-xs p-1.5 rounded-2xl border border-slate-200/90 shadow-sm">
+          <button data-floor="0" class="floor-tab px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+            Ground <span class="opacity-75 font-normal">(FGC)</span>
+          </button>
+          <button data-floor="1" class="floor-tab px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+            1st Floor <span class="opacity-75 font-normal">(Non-CY)</span>
+          </button>
+          <button data-floor="2" class="floor-tab px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+            2nd Floor <span class="opacity-75 font-normal">(AIML)</span>
+          </button>
+          <button data-floor="3" class="floor-tab active px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition">
+            3rd Floor <span class="opacity-85 font-normal">(CY Dept)</span>
+          </button>
+          <button data-floor="4" class="floor-tab px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+            4th Floor <span class="opacity-75 font-normal">(CY Dept)</span>
+          </button>
+        </div>
+
+        <div class="pointer-events-auto hidden xl:flex items-center gap-3 bg-white/95 backdrop-blur-xs px-3.5 py-2 rounded-xl border border-slate-200 text-xs text-slate-600 shadow-xs">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-indigo-100 border border-indigo-400"></span>Lab / R&amp;D</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-sky-100 border border-sky-400"></span>Classroom / Seminar</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-amber-100 border border-amber-400"></span>Office / Staff</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-emerald-100 border border-emerald-400"></span>Incubation</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-teal-100 border border-teal-400"></span>Restroom</span>
+        </div>
+      </div>
+
+      <!-- Stage Container -->
+      <div id="mapViewport" class="flex-1 relative overflow-hidden cursor-grab active:cursor-grabbing flex items-center justify-center min-h-[240px]">
+        <div id="panZoomLayer" class="w-full h-full flex items-center justify-center origin-center transition-transform duration-75">
+          <div id="singleFloorContainer" class="w-full h-full flex items-center justify-center p-2 sm:p-4"></div>
+        </div>
+
+        <!-- TRUE 3D ARCHITECTURAL BUILDING STAGE -->
+        <div id="building3DContainer" class="hidden absolute inset-0 bg-gradient-to-b from-slate-200 via-slate-100 to-slate-200 z-10 flex flex-col">
+          <canvas id="building3DCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+          <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 bg-white/95 backdrop-blur-md p-1.5 rounded-2xl border border-slate-200/90 shadow-lg text-xs">
+            <button data-b3dmode="exterior" class="b3d-mode-btn active px-2.5 py-1.5 rounded-xl font-bold bg-indigo-600 text-white shadow-xs transition">
+              Exterior Shell
+            </button>
+            <button data-b3dmode="xray" class="b3d-mode-btn px-2.5 py-1.5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition">
+              X-Ray Cutaway
+            </button>
+            <button data-b3dmode="exploded" class="b3d-mode-btn px-2.5 py-1.5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition">
+              Exploded Floors
+            </button>
+          </div>
+
+          <div class="hidden sm:flex absolute top-3 right-3 items-center gap-1 bg-white/95 backdrop-blur-md p-1.5 rounded-2xl border border-slate-200/90 shadow-lg text-[11px] font-semibold">
+            <button data-b3dcam="front" class="b3d-cam-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:bg-slate-100 transition">Entrance</button>
+            <button data-b3dcam="iso" class="b3d-cam-btn px-2.5 py-1.5 rounded-xl bg-slate-900 text-white transition">Corner Aerial</button>
+            <button data-b3dcam="side" class="b3d-cam-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:bg-slate-100 transition">Long Side</button>
+            <button data-b3dcam="top" class="b3d-cam-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:bg-slate-100 transition">Top Plan</button>
+          </div>
+
+          <div class="absolute bottom-3 left-3 bg-slate-900/85 text-white px-3.5 py-2 rounded-xl text-[11px] backdrop-blur-xs pointer-events-none">
+            <span class="font-bold text-indigo-300">3D CY Block (Civil-style Facade):</span> Drag to orbit 360° • Scroll to zoom • Use X-Ray / Exploded for all 5 floors
+          </div>
+        </div>
+
+        <div id="zoomControls" class="absolute bottom-4 left-4 flex items-center gap-1 bg-white/95 backdrop-blur-xs p-1.5 rounded-xl border border-slate-200 shadow-md z-10">
+          <button id="zoomOutBtn" title="Zoom Out" class="p-2 rounded-lg hover:bg-slate-100 text-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M20 12H4" /></svg>
+          </button>
+          <span id="zoomLevelLabel" class="px-2 text-xs font-bold text-slate-700 min-w-[44px] text-center">100%</span>
+          <button id="zoomInBtn" title="Zoom In" class="p-2 rounded-lg hover:bg-slate-100 text-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 4v16m8-8H4" /></svg>
+          </button>
+          <div class="w-px h-5 bg-slate-200 mx-0.5"></div>
+          <button id="resetZoomBtn" title="Reset View" class="px-2 py-1.5 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-600 transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Selected Room Info Card Drawer -->
+      <div id="infoDrawer"
+        class="hidden absolute bottom-4 right-4 left-4 sm:left-auto sm:w-96 bg-white/98 backdrop-blur-md rounded-2xl border border-slate-200 shadow-2xl p-4 z-20 transition-all">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="drawerRoomBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-600 text-white">305</span>
+              <span id="drawerCategoryBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700">Labs</span>
+            </div>
+            <h2 id="drawerRoomName" class="text-base font-bold text-slate-900 leading-snug">New Lab (305)</h2>
+            <p id="drawerFloorName" class="text-xs text-slate-500">3rd Floor • CY Department</p>
+          </div>
+          <button id="closeDrawerBtn" aria-label="Close Room Card"
+            class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-start gap-2.5 text-xs text-slate-600">
+          <div class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold text-slate-800 mb-0.5">Wayfinding Directions</div>
+            <p id="drawerDirections" class="leading-relaxed text-slate-600"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. RNSIT CY BLOCK (ARCHITECTURE BLOCK) — ALL 5 FLOORS
+     *    Unified SVG viewBox: 0 0 560 800
+     *    Outer Shell: x=60..500 (w=440), y=55..745 (h=690)
+     *    Central Corridor: x=220..300 (w=80)
+     *    Bottom Stairs: x=60..220, y=645..745 | Lift: x=380..500, y=645..725
+     * ============================================================================
+     */
+    const FLOORS = [
+      {
+        id: 0,
+        name: "Ground Floor — FGC Campus (Non-CY)",
+        shortName: "Ground Floor",
+        department: "First Grade College Campus • Main Stairs & Lift Access",
+        rooms: [
+          { id: "fgc", code: "FGC", name: "FGC Campus", category: "Other Depts", wing: "Ground Floor Main Area", x: 60, y: 55, w: 440, h: 590, door: [260, 645], doorSide: "S", doorSwing: "left", path: [[260,745],[260,645]], directions: "Enter CY Block at the Ground Floor Main Entrance. FGC Campus occupies the Ground Floor; use the Stairs (left) or Lift (right) to reach the CY Department on the 3rd & 4th Floors." }
+        ]
+      },
+      {
+        id: 1,
+        name: "First Floor — Non-CY Department",
+        shortName: "1st Floor",
+        department: "Staff Room, Women's Room & Unassigned Classrooms/Spaces",
+        rooms: [
+          { id: "1f-n1", code: "1F", name: "Unassigned Room (North-West)", category: "Other Depts", wing: "North-West Corner", x: 60, y: 55, w: 200, h: 135, door: [260, 175], doorSide: "S", doorSwing: "left", path: [[260,745],[260,175]], directions: "Go to 1st Floor and walk straight to the end of the corridor (north-west)." },
+          { id: "1f-n2", code: "1F", name: "Unassigned Room (North-East)", category: "Other Depts", wing: "North-East Corner", x: 260, y: 55, w: 240, h: 135, door: [260, 175], doorSide: "S", doorSwing: "right", path: [[260,745],[260,175]], directions: "Go to 1st Floor and walk straight to the end of the corridor (north-east)." },
+          { id: "1f-staff", code: "STAFF", name: "Staff Room (1st Floor)", category: "Offices & Staff", wing: "Upper-West Wing", x: 60, y: 190, w: 160, h: 75, door: [220, 228], doorSide: "E", doorSwing: "up", path: [[260,745],[260,228],[220,228]], directions: "Walk north along the 1st Floor corridor; the Staff Room is on your left just past the Women's Room." },
+          { id: "1f-wr", code: "WOMEN", name: "Women's Room (1st Floor)", category: "Restrooms", wing: "West Wing", x: 60, y: 265, w: 160, h: 65, door: [220, 298], doorSide: "E", doorSwing: "up", path: [[260,745],[260,298],[220,298]], directions: "Take the Stairs or Lift to the 1st Floor and walk north along the corridor; Women's Room is on the left." },
+          { id: "1f-w1", code: "1F-W1", name: "Unassigned Room (West Mid)", category: "Other Depts", wing: "West Wing", x: 60, y: 330, w: 160, h: 115, door: [220, 385], doorSide: "E", doorSwing: "up", path: [[260,745],[260,385],[220,385]], directions: "Walk north along the 1st Floor corridor; located on the left side." },
+          { id: "1f-w2", code: "1F-W2", name: "Unassigned Room (West Lower)", category: "Other Depts", wing: "West Wing", x: 60, y: 445, w: 160, h: 105, door: [220, 498], doorSide: "E", doorSwing: "up", path: [[260,745],[260,498],[220,498]], directions: "Walk north from the 1st Floor Stairs; second room on your left." },
+          { id: "1f-w3", code: "1F-W3", name: "Unassigned Room (Near Stairs)", category: "Other Depts", wing: "West Wing (By Stairs)", x: 60, y: 550, w: 160, h: 95, door: [220, 598], doorSide: "E", doorSwing: "up", path: [[260,745],[260,598],[220,598]], directions: "Immediately north of the 1st Floor Staircase on the left." },
+          { id: "1f-e1", code: "1F-E1", name: "Unassigned Room (East Upper)", category: "Other Depts", wing: "East Wing", x: 300, y: 190, w: 200, h: 150, door: [300, 265], doorSide: "W", doorSwing: "down", path: [[260,745],[260,265],[300,265]], directions: "Walk north along the 1st Floor corridor; located on the right side." },
+          { id: "1f-e2", code: "1F-E2", name: "Unassigned Room (East Mid)", category: "Other Depts", wing: "East Wing", x: 300, y: 340, w: 200, h: 155, door: [300, 415], doorSide: "W", doorSwing: "down", path: [[260,745],[260,415],[300,415]], directions: "Walk north along the 1st Floor corridor; middle room on the right." },
+          { id: "1f-e3", code: "1F-E3", name: "Unassigned Room (East Lower)", category: "Other Depts", wing: "East Wing (By Lift)", x: 300, y: 495, w: 200, h: 150, door: [300, 570], doorSide: "W", doorSwing: "down", path: [[260,745],[260,570],[300,570]], directions: "Exit the Lift on the 1st Floor and turn right; first room on the right side." }
+        ]
+      },
+      {
+        id: 2,
+        name: "Second Floor — AIML & Non-CY Department",
+        shortName: "2nd Floor",
+        department: "AIML Staff Room, Staff Room, Men's Room & Unassigned Spaces",
+        rooms: [
+          { id: "2f-n1", code: "2F", name: "Unassigned Room (North-West)", category: "Other Depts", wing: "North-West Corner", x: 60, y: 55, w: 200, h: 135, door: [260, 175], doorSide: "S", doorSwing: "left", path: [[260,745],[260,175]], directions: "Go to 2nd Floor and walk straight to the end of the corridor (north-west)." },
+          { id: "2f-n2", code: "2F", name: "Unassigned Room (North-East)", category: "Other Depts", wing: "North-East Corner", x: 260, y: 55, w: 240, h: 135, door: [260, 175], doorSide: "S", doorSwing: "right", path: [[260,745],[260,175]], directions: "Go to 2nd Floor and walk straight to the end of the corridor (north-east)." },
+          { id: "2f-staff", code: "STAFF", name: "Staff Room (2nd Floor)", category: "Offices & Staff", wing: "Upper-West Wing", x: 60, y: 190, w: 160, h: 75, door: [220, 228], doorSide: "E", doorSwing: "up", path: [[260,745],[260,228],[220,228]], directions: "Walk north along the 2nd Floor corridor; Staff Room is on your left past the Men's Room." },
+          { id: "2f-mr", code: "MEN", name: "Men's Room (2nd Floor)", category: "Restrooms", wing: "West Wing", x: 60, y: 265, w: 160, h: 65, door: [220, 298], doorSide: "E", doorSwing: "up", path: [[260,745],[260,298],[220,298]], directions: "Take the Stairs or Lift to the 2nd Floor and walk north; Men's Room is on your left." },
+          { id: "2f-w1", code: "2F-W1", name: "Unassigned Room (West Mid)", category: "Other Depts", wing: "West Wing", x: 60, y: 330, w: 160, h: 115, door: [220, 385], doorSide: "E", doorSwing: "up", path: [[260,745],[260,385],[220,385]], directions: "Located on the left side of the 2nd Floor corridor." },
+          { id: "2f-w2", code: "2F-W2", name: "Unassigned Room (West Lower)", category: "Other Depts", wing: "West Wing", x: 60, y: 445, w: 160, h: 105, door: [220, 498], doorSide: "E", doorSwing: "up", path: [[260,745],[260,498],[220,498]], directions: "Located on the left side of the 2nd Floor corridor." },
+          { id: "2f-w3", code: "2F-W3", name: "Unassigned Room (Near Stairs)", category: "Other Depts", wing: "West Wing (By Stairs)", x: 60, y: 550, w: 160, h: 95, door: [220, 598], doorSide: "E", doorSwing: "up", path: [[260,745],[260,598],[220,598]], directions: "Immediately north of the 2nd Floor Staircase on the left." },
+          { id: "2f-e1", code: "2F-E1", name: "Unassigned Room (East Upper)", category: "Other Depts", wing: "East Wing", x: 300, y: 190, w: 200, h: 150, door: [300, 265], doorSide: "W", doorSwing: "down", path: [[260,745],[260,265],[300,265]], directions: "Located on the right side of the 2nd Floor corridor." },
+          { id: "2f-e2", code: "2F-E2", name: "Unassigned Room (East Mid)", category: "Other Depts", wing: "East Wing", x: 300, y: 340, w: 200, h: 155, door: [300, 415], doorSide: "W", doorSwing: "down", path: [[260,745],[260,415],[300,415]], directions: "Middle room on the right side of the 2nd Floor corridor." },
+          { id: "aiml-staff", code: "AIML", name: "AIML Staff Room", category: "Offices & Staff", wing: "East Wing (By Lift)", x: 300, y: 495, w: 200, h: 150, door: [300, 570], doorSide: "W", doorSwing: "down", path: [[260,745],[260,570],[300,570]], directions: "Take the Lift or Stairs to the 2nd Floor; the AIML Staff Room is immediately north of the Lift on the right." }
+        ]
+      },
+      {
+        id: 3,
+        name: "Third Floor — CY Department",
+        shortName: "3rd Floor (CY)",
+        department: "CSE (Cyber Security) • Labs 305/306, HOD, Office, Staff Rooms 1–4",
+        rooms: [
+          { id: "305", code: "305", name: "New Lab (305)", category: "Labs", wing: "North-West Corner", x: 60, y: 55, w: 200, h: 135, door: [235, 190], doorSide: "S", doorSwing: "left", path: [[260,745],[260,205],[235,205],[235,190]], directions: "Take the Stairs or Lift to the 3rd Floor and walk straight to the far north-west end for New Lab 305." },
+          { id: "306", code: "306", name: "Lab-1 (306)", category: "Labs", wing: "North-East Corner", x: 260, y: 55, w: 240, h: 135, door: [285, 190], doorSide: "S", doorSwing: "right", path: [[260,745],[260,205],[285,205],[285,190]], directions: "Walk straight to the north end of the 3rd Floor corridor and turn right for Lab-1 (306)." },
+          { id: "301-s4", code: "301 (SR-4)", name: "Staff Room - 4 (301)", category: "Offices & Staff", wing: "Upper-West Wing", x: 60, y: 190, w: 160, h: 80, door: [220, 230], doorSide: "E", doorSwing: "up", path: [[260,745],[260,230],[220,230]], directions: "Walk north along the 3rd Floor corridor past the Women's Room to 301 Staff Room - 4 on your left." },
+          { id: "3f-wr", code: "WOMEN", name: "Women's Room (3rd Floor)", category: "Restrooms", wing: "West Wing", x: 60, y: 270, w: 160, h: 60, door: [220, 300], doorSide: "E", doorSwing: "up", path: [[260,745],[260,300],[220,300]], directions: "Walk north along the 3rd Floor corridor past room 302; Women's Room is on your left." },
+          { id: "302", code: "302", name: "Classroom / Lab 302", category: "Classrooms", wing: "Middle-West Wing", x: 60, y: 330, w: 160, h: 220, door: [220, 440], doorSide: "E", doorSwing: "up", path: [[260,745],[260,440],[220,440]], directions: "Walk north past 301 Staff Room - 1; Room 302 is the large hall on your left." },
+          { id: "301-s1", code: "301 (SR-1)", name: "Staff Room - 1 (301)", category: "Offices & Staff", wing: "Lower-West Wing (By Stairs)", x: 60, y: 550, w: 160, h: 95, door: [220, 598], doorSide: "E", doorSwing: "up", path: [[260,745],[260,598],[220,598]], directions: "Exit the 3rd Floor Staircase and turn left; 301 Staff Room - 1 is immediately ahead." },
+          { id: "307", code: "307", name: "Classroom / Hall 307", category: "Classrooms", wing: "Upper-East Wing", x: 300, y: 190, w: 200, h: 120, door: [300, 250], doorSide: "W", doorSwing: "down", path: [[260,745],[260,250],[300,250]], directions: "Walk north along the 3rd Floor corridor past Staff Room - 3; Room 307 is on your right." },
+          { id: "3f-sr3", code: "SR-3", name: "Staff Room - 3", category: "Offices & Staff", wing: "Middle-East Wing", x: 300, y: 310, w: 200, h: 115, door: [300, 368], doorSide: "W", doorSwing: "down", path: [[260,745],[260,368],[300,368]], directions: "Walk north along the 3rd Floor corridor past the CY Office; Staff Room - 3 is on your right." },
+          { id: "3f-off", code: "OFFICE", name: "CY Department Office", category: "Offices & Staff", wing: "East Wing", x: 300, y: 425, w: 92, h: 125, door: [300, 488], doorSide: "W", doorSwing: "down", path: [[260,745],[260,488],[300,488]], directions: "Walk north past Staff Room - 2; the CY Department Office is on the right (adjacent to HOD cabin)." },
+          { id: "3f-hod", code: "HOD", name: "HOD Cabin (CY Dept)", category: "Offices & Staff", wing: "East Wing (Inside Office)", x: 392, y: 425, w: 108, h: 125, door: [392, 488], doorSide: "W", doorSwing: "down", path: [[260,745],[260,488],[392,488]], directions: "Enter the CY Department Office on the 3rd Floor right wing to access the HOD Cabin." },
+          { id: "3f-sr2", code: "SR-2", name: "Staff Room - 2", category: "Offices & Staff", wing: "Lower-East Wing (By Lift)", x: 300, y: 550, w: 200, h: 95, door: [300, 598], doorSide: "W", doorSwing: "down", path: [[260,745],[260,598],[300,598]], directions: "Exit the Lift on the 3rd Floor and turn right; Staff Room - 2 is immediately next to the lift." }
+        ]
+      },
+      {
+        id: 4,
+        name: "Fourth Floor — CY Department",
+        shortName: "4th Floor (CY)",
+        department: "Incubation Centre, R&D, Seminar Hall, 402 & Staff Room-1",
+        rooms: [
+          { id: "inc-centre", code: "INCUB", name: "Incubation Centre", category: "Incubation", wing: "North-West Corner", x: 60, y: 55, w: 200, h: 135, door: [235, 190], doorSide: "S", doorSwing: "left", path: [[260,745],[260,205],[235,205],[235,190]], directions: "Take the Stairs or Lift to the 4th Floor and walk straight to the far north-west end." },
+          { id: "4f-rd", code: "R&D", name: "R & D Centre", category: "Labs", wing: "North-East Corner", x: 260, y: 55, w: 240, h: 135, door: [285, 190], doorSide: "S", doorSwing: "right", path: [[260,745],[260,205],[285,205],[285,190]], directions: "Walk straight to the north end of the 4th Floor corridor and turn right for R & D." },
+          { id: "inc-room", code: "INCUB-2", name: "Incubation Room", category: "Incubation", wing: "Upper-West Wing", x: 60, y: 190, w: 160, h: 80, door: [220, 230], doorSide: "E", doorSwing: "up", path: [[260,745],[260,230],[220,230]], directions: "Walk north along the 4th Floor corridor past the Men's Room to the Incubation Room on your left." },
+          { id: "4f-mr", code: "MEN", name: "Men's Room (4th Floor)", category: "Restrooms", wing: "West Wing", x: 60, y: 270, w: 160, h: 65, door: [220, 302], doorSide: "E", doorSwing: "up", path: [[260,745],[260,302],[220,302]], directions: "Walk north along the 4th Floor corridor past room 402; Men's Room is on your left." },
+          { id: "402", code: "402", name: "Classroom / Lab 402", category: "Classrooms", wing: "Middle-West Wing", x: 60, y: 335, w: 160, h: 215, door: [220, 442], doorSide: "E", doorSwing: "up", path: [[260,745],[260,442],[220,442]], directions: "Walk north past 4th Floor Staff Room-1; Room 402 is the large hall on your left." },
+          { id: "4f-sr1", code: "SR-1", name: "Staff Room - 1 (4th Floor)", category: "Offices & Staff", wing: "Lower-West Wing (By Stairs)", x: 60, y: 550, w: 160, h: 95, door: [220, 598], doorSide: "E", doorSwing: "up", path: [[260,745],[260,598],[220,598]], directions: "Exit the 4th Floor Staircase and turn left; Staff Room - 1 is immediately ahead." },
+          { id: "seminar-4f", code: "SEMINAR", name: "Seminar Hall", category: "Classrooms", wing: "Entire East Wing", x: 300, y: 190, w: 200, h: 455, door: [300, 420], doorSide: "W", doorSwing: "down", path: [[260,745],[260,420],[300,420]], directions: "Take the Lift or Stairs to the 4th Floor; the large Seminar Hall spans the entire right wing." }
+        ]
+      }
+    ];
+
+    const CATEGORY_STYLES = {
+      "Labs": { fill: "#eef2ff", stroke: "#818cf8", badgeBg: "bg-indigo-50", badgeText: "text-indigo-700" },
+      "Classrooms": { fill: "#f0f9ff", stroke: "#38bdf8", badgeBg: "bg-sky-50", badgeText: "text-sky-700" },
+      "Offices & Staff": { fill: "#fffbeb", stroke: "#fbbf24", badgeBg: "bg-amber-50", badgeText: "text-amber-700" },
+      "Incubation": { fill: "#ecfdf5", stroke: "#34d399", badgeBg: "bg-emerald-50", badgeText: "text-emerald-700" },
+      "Restrooms": { fill: "#f0fdfa", stroke: "#2dd4bf", badgeBg: "bg-teal-50", badgeText: "text-teal-700" },
+      "Other Depts": { fill: "#f1f5f9", stroke: "#94a3b8", badgeBg: "bg-slate-100", badgeText: "text-slate-600" }
+    };
+
+    const state = {
+      activeFloor: 3, // Default to 3rd Floor (CY Department)
+      selectedRoomId: null,
+      searchQuery: "",
+      activeCategory: "All",
+      is3DView: false,
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      isDraggingMap: false,
+      dragStartX: 0,
+      dragStartY: 0
+    };
+
+    // DOM Elements
+    const roomListContainer = document.getElementById("roomListContainer");
+    const directoryCountLabel = document.getElementById("directoryCountLabel");
+    const scopeBadge = document.getElementById("scopeBadge");
+    const categoryChipsContainer = document.getElementById("categoryChips");
+    const singleFloorContainer = document.getElementById("singleFloorContainer");
+    const building3DContainer = document.getElementById("building3DContainer");
+    const building3DCanvas = document.getElementById("building3DCanvas");
+    const zoomControls = document.getElementById("zoomControls");
+    const panZoomLayer = document.getElementById("panZoomLayer");
+    const mapViewport = document.getElementById("mapViewport");
+    const zoomLevelLabel = document.getElementById("zoomLevelLabel");
+    const globalSearchInput = document.getElementById("globalSearchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const infoDrawer = document.getElementById("infoDrawer");
+    const btnView2D = document.getElementById("btnView2D");
+    const btnView3D = document.getElementById("btnView3D");
+
+    /**
+     * ============================================================================
+     * 2. 2D CAD FLOOR PLAN SVG BUILDER
+     * ============================================================================
+     */
+    function buildDoorCADSvg(room) {
+      if (!room.door) return "";
+      const [dx, dy] = room.door;
+      const r = 13;
+      if (room.doorSide === "E") {
+        const arcEndY = room.doorSwing === "up" ? dy - r : dy + r;
+        const sweep = room.doorSwing === "up" ? 0 : 1;
+        return `
+          <line x1="${dx}" y1="${dy}" x2="${dx}" y2="${arcEndY}" stroke="#ffffff" stroke-width="3.2"/>
+          <line x1="${dx}" y1="${dy}" x2="${dx + r}" y2="${dy}" stroke="#334155" stroke-width="1.3"/>
+          <path d="M ${dx + r},${dy} A ${r},${r} 0 0,${sweep} ${dx},${arcEndY}" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="2 1.5"/>
+        `;
+      } else if (room.doorSide === "W") {
+        const arcEndY = room.doorSwing === "up" ? dy - r : dy + r;
+        const sweep = room.doorSwing === "up" ? 1 : 0;
+        return `
+          <line x1="${dx}" y1="${dy}" x2="${dx}" y2="${arcEndY}" stroke="#ffffff" stroke-width="3.2"/>
+          <line x1="${dx}" y1="${dy}" x2="${dx - r}" y2="${dy}" stroke="#334155" stroke-width="1.3"/>
+          <path d="M ${dx - r},${dy} A ${r},${r} 0 0,${sweep} ${dx},${arcEndY}" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="2 1.5"/>
+        `;
+      } else if (room.doorSide === "S") {
+        const arcEndX = room.doorSwing === "left" ? dx - r : dx + r;
+        const sweep = room.doorSwing === "left" ? 1 : 0;
+        return `
+          <line x1="${dx}" y1="${dy}" x2="${arcEndX}" y2="${dy}" stroke="#ffffff" stroke-width="3.2"/>
+          <line x1="${dx}" y1="${dy}" x2="${dx}" y2="${dy + r}" stroke="#334155" stroke-width="1.3"/>
+          <path d="M ${dx},${dy + r} A ${r},${r} 0 0,${sweep} ${arcEndX},${dy}" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="2 1.5"/>
+        `;
+      }
+      return "";
+    }
+
+    function buildFloorSVG(floorObj) {
+      const selectedRoom = floorObj.rooms.find(r => r.id === state.selectedRoomId);
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const roomsMarkup = floorObj.rooms.map(room => {
+        const style = CATEGORY_STYLES[room.category] || CATEGORY_STYLES["Other Depts"];
+        const isSelected = room.id === state.selectedRoomId;
+        const isSearchMatch = q.length > 0 && (room.code.toLowerCase().includes(q) || room.name.toLowerCase().includes(q));
+        const fill = isSelected ? "#e0e7ff" : isSearchMatch ? "#fef08a" : style.fill;
+        const stroke = isSelected ? "#4338ca" : isSearchMatch ? "#ca8a04" : "#334155";
+        const strokeWidth = isSelected ? 2.8 : isSearchMatch ? 2.4 : 1.6;
+        const cx = room.x + room.w / 2;
+        const cy = room.y + room.h / 2;
+
+        return `
+          <g class="room-group" data-room-id="${room.id}" data-floor-id="${floorObj.id}">
+            <rect class="room-box" x="${room.x}" y="${room.y}" width="${room.w}" height="${room.h}"
+              fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" />
+            ${buildDoorCADSvg(room)}
+            <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="${room.code.length > 6 ? 10 : 12.5}" font-weight="800" fill="${isSelected ? '#312e81' : '#0f172a'}">
+              ${room.code}
+            </text>
+            <text x="${cx}" y="${cy + 11}" text-anchor="middle" font-size="8.6" font-weight="600" fill="#334155">
+              ${room.name.length > 26 ? room.name.slice(0, 24) + "…" : room.name}
+            </text>
+          </g>
+        `;
+      }).join("");
+
+      const stairLiftCore = `
+        <g>
+          <!-- Staircase (Bottom-Left) -->
+          <rect x="60" y="645" width="160" height="100" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+          <line x1="88" y1="645" x2="88" y2="745" stroke="#9a3412" stroke-width="1"/>
+          <line x1="112" y1="645" x2="112" y2="745" stroke="#9a3412" stroke-width="1"/>
+          <line x1="136" y1="645" x2="136" y2="745" stroke="#9a3412" stroke-width="1"/>
+          <line x1="160" y1="645" x2="160" y2="745" stroke="#9a3412" stroke-width="1"/>
+          <line x1="184" y1="645" x2="184" y2="745" stroke="#9a3412" stroke-width="1"/>
+          <line x1="60" y1="695" x2="220" y2="695" stroke="#9a3412" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="140" y="688" text-anchor="middle" font-size="9" font-weight="800" fill="#9a3412" paint-order="stroke" stroke="#fff7ed" stroke-width="3">STAIRS</text>
+
+          <!-- Lift (Bottom-Right) -->
+          <rect x="380" y="645" width="120" height="82" fill="#ffedd5" stroke="#9a3412" stroke-width="1.8"/>
+          <line x1="380" y1="645" x2="500" y2="727" stroke="#9a3412" stroke-width="1.1"/>
+          <line x1="500" y1="645" x2="380" y2="727" stroke="#9a3412" stroke-width="1.1"/>
+          <text x="440" y="690" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7c2d12" paint-order="stroke" stroke="#ffedd5" stroke-width="4">LIFT</text>
+
+          <!-- Entrance Label -->
+          <text x="260" y="766" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">▲ MAIN CORRIDOR / ENTRANCE</text>
+        </g>
+      `;
+
+      let routeMarkup = "";
+      if (selectedRoom && selectedRoom.path && selectedRoom.path.length > 1) {
+        const pts = selectedRoom.path.map(p => p.join(",")).join(" ");
+        const [sx, sy] = selectedRoom.path[0];
+        const [ex, ey] = selectedRoom.path[selectedRoom.path.length - 1];
+        routeMarkup = `
+          <g pointer-events="none">
+            <polyline points="${pts}" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+            <polyline class="walking-path-line" points="${pts}" fill="none" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="${sx}" cy="${sy}" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+            <circle cx="${ex}" cy="${ey}" r="11" fill="#4f46e5" opacity="0.35" class="pin-pulse" />
+            <circle cx="${ex}" cy="${ey}" r="5.5" fill="#3730a3" stroke="#ffffff" stroke-width="2" />
+          </g>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 560 800" class="w-full h-full max-w-[600px] max-h-[82vh] drop-shadow-md select-none rounded-2xl bg-white border border-slate-200">
+          <text x="280" y="24" text-anchor="middle" font-size="13.5" font-weight="800" letter-spacing="0.5" fill="#0f172a">
+            ${floorObj.name.toUpperCase()} — CY BLOCK
+          </text>
+          <text x="280" y="40" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">
+            ${floorObj.department}
+          </text>
+
+          <rect x="60" y="55" width="440" height="690" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+          ${floorObj.id > 0 ? `<text x="260" y="420" text-anchor="middle" transform="rotate(-90 260 420)" font-size="10" font-weight="800" letter-spacing="3" fill="#94a3b8">CENTRAL CORRIDOR</text>` : ""}
+          ${roomsMarkup}
+          ${stairLiftCore}
+          ${routeMarkup}
+        </svg>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 3. 3D EXTERIOR ARCHITECTURAL RENDERER (Modeled from Civil Block meh.jpg)
+     *    5-story rectangular light-grey horizontally grooved cladding, recessed
+     *    window bays with concrete chajjas/sunshades, and entrance canopy with
+     *    blue signboard.
+     * ============================================================================
+     */
+    const b3dState = {
+      yaw: 0.65,
+      pitch: 0.32,
+      distance: 28,
+      mode: "exterior",
+      isDragging: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    function project3D(x, y, z, yaw, pitch, dist, cw, ch) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const rx = x * cy - z * sy;
+      const rz = x * sy + z * cy;
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const ry = y * cp - rz * sp;
+      const rz2 = y * sp + rz * cp + dist;
+      if (rz2 <= 0.5) return null;
+      const focal = Math.min(cw, ch) * 1.15;
+      return {
+        sx: cw * 0.5 + (rx * focal) / rz2,
+        sy: ch * 0.55 - (ry * focal) / rz2,
+        depth: rz2
+      };
+    }
+
+    function render3DBuildingScene() {
+      if (!state.is3DView) return;
+      const rect = building3DContainer.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.floor(rect.width * dpr);
+      const ch = Math.floor(rect.height * dpr);
+      if (building3DCanvas.width !== cw || building3DCanvas.height !== ch) {
+        building3DCanvas.width = cw;
+        building3DCanvas.height = ch;
+      }
+      const ctx = building3DCanvas.getContext("2d");
+      ctx.clearRect(0, 0, cw, ch);
+
+      const W = 7.4, D = 12.2, floorH = 1.25;
+      const explodeGap = b3dState.mode === "exploded" ? 1.45 : 0;
+      const isXray = b3dState.mode !== "exterior";
+      const polygons = [];
+
+      function pushQuad(pts3d, fill, stroke, lineWidth = 1) {
+        const proj = pts3d.map(p => project3D(p[0], p[1], p[2], b3dState.yaw, b3dState.pitch, b3dState.distance, cw, ch));
+        if (proj.some(p => !p)) return;
+        const avgDepth = proj.reduce((s, p) => s + p.depth, 0) / proj.length;
+        polygons.push({ proj, fill, stroke, lineWidth, depth: avgDepth });
+      }
+
+      // Ground Driveway & Parking Apron
+      pushQuad([[-14, 0, -14], [14, 0, -14], [14, 0, 14], [-14, 0, 14]], "#cbd5e1", "rgba(148,163,184,0.3)", 1);
+
+      // 5 Floors (Ground to 4th Floor)
+      for (let f = 0; f < 5; f++) {
+        const y0 = 0.2 + f * (floorH + explodeGap);
+        const y1 = y0 + floorH;
+        const floorObj = FLOORS[f];
+        const isCYFloor = f >= 3;
+
+        pushQuad([[-W/2, y0, -D/2], [W/2, y0, -D/2], [W/2, y0, D/2], [-W/2, y0, D/2]],
+          f === state.activeFloor ? "#e0e7ff" : isCYFloor ? "#eef2ff" : "#f8fafc", "#64748b", 1.1);
+
+        // Interior Room Blocks
+        floorObj.rooms.forEach(room => {
+          const rx0 = ((room.x - 280) / 440) * W;
+          const rx1 = ((room.x + room.w - 280) / 440) * W;
+          const rz0 = ((room.y - 400) / 690) * D;
+          const rz1 = ((room.y + room.h - 400) / 690) * D;
+          const isSel = room.id === state.selectedRoomId && f === state.activeFloor;
+          const rh = isXray ? floorH * 0.65 : floorH * 0.92;
+          pushQuad([[rx0, y0 + rh, rz0], [rx1, y0 + rh, rz0], [rx1, y0 + rh, rz1], [rx0, y0 + rh, rz1]],
+            isSel ? "rgba(79,70,229,0.9)" : isCYFloor ? "rgba(199,210,254,0.75)" : "rgba(226,232,240,0.6)",
+            isSel ? "#312e81" : "#64748b", isSel ? 2 : 0.7);
+        });
+
+        // Light-Grey Grooved Exterior Cladding (identical to Civil Block meh.jpg)
+        const alpha = isXray ? 0.14 : 0.96;
+        const mainWall = `rgba(229, 231, 235, ${alpha})`;
+        const sideWall = `rgba(209, 213, 219, ${alpha})`;
+        const lineCol = `rgba(148, 163, 184, ${isXray ? 0.3 : 0.7})`;
+
+        pushQuad([[-W/2, y0, -D/2], [-W/2, y0, D/2], [-W/2, y1, D/2], [-W/2, y1, -D/2]], mainWall, lineCol, 1);
+        pushQuad([[W/2, y0, -D/2], [W/2, y0, D/2], [W/2, y1, D/2], [W/2, y1, -D/2]], sideWall, lineCol, 1);
+        pushQuad([[-W/2, y0, -D/2], [W/2, y0, -D/2], [W/2, y1, -D/2], [-W/2, y1, -D/2]], sideWall, lineCol, 1);
+        pushQuad([[-W/2, y0, D/2], [W/2, y0, D/2], [W/2, y1, D/2], [-W/2, y1, D/2]], mainWall, lineCol, 1);
+
+        // Recessed Window Bays & Sunshade Chajjas on Long Side (meh.jpg)
+        if (!isXray) {
+          for (let bz = -4.6; bz <= 4.6; bz += 1.53) {
+            pushQuad([[-W/2 - 0.02, y0 + 0.34, bz - 0.42], [-W/2 - 0.02, y0 + 0.34, bz + 0.42], [-W/2 - 0.02, y0 + 0.88, bz + 0.42], [-W/2 - 0.02, y0 + 0.88, bz - 0.42]], "#334155", "#64748b", 0.6);
+            pushQuad([[-W/2 - 0.25, y0 + 0.90, bz - 0.48], [-W/2 - 0.01, y0 + 0.90, bz - 0.48], [-W/2 - 0.01, y0 + 0.90, bz + 0.48], [-W/2 - 0.25, y0 + 0.90, bz + 0.48]], "#f1f5f9", "#94a3b8", 0.6);
+          }
+          // Front Short-Side Windows & Ground Entrance Canopy + Blue Signboard
+          pushQuad([[-1.8, y0 + 0.34, D/2 + 0.02], [-0.4, y0 + 0.34, D/2 + 0.02], [-0.4, y0 + 0.92, D/2 + 0.02], [-1.8, y0 + 0.92, D/2 + 0.02]], "#334155", "#64748b", 0.6);
+          if (f === 0) {
+            pushQuad([[-1.9, y1 - 0.1, D/2], [1.2, y1 - 0.1, D/2], [1.2, y1 - 0.1, D/2 + 1.15], [-1.9, y1 - 0.1, D/2 + 1.15]], "#e2e8f0", "#64748b", 1);
+            pushQuad([[-1.85, y1 - 0.08, D/2 + 1.16], [1.15, y1 - 0.08, D/2 + 1.16], [1.15, y1 + 0.28, D/2 + 1.16], [-1.85, y1 + 0.28, D/2 + 1.16]], "#1d4ed8", "#1e3a8a", 0.9);
+          }
+        }
+      }
+
+      // Roof Slab
+      const roofY = 0.2 + 5 * (floorH + explodeGap);
+      pushQuad([[-W/2, roofY, -D/2], [W/2, roofY, -D/2], [W/2, roofY, D/2], [-W/2, roofY, D/2]],
+        `rgba(203, 213, 225, ${isXray ? 0.2 : 0.95})`, "#475569", 1.2);
+
+      polygons.sort((a, b) => b.depth - a.depth);
+      polygons.forEach(p => {
+        ctx.beginPath();
+        ctx.moveTo(p.proj[0].sx, p.proj[0].sy);
+        for (let i = 1; i < p.proj.length; i++) ctx.lineTo(p.proj[i].sx, p.proj[i].sy);
+        ctx.closePath();
+        ctx.fillStyle = p.fill;
+        ctx.fill();
+        if (p.stroke) {
+          ctx.strokeStyle = p.stroke;
+          ctx.lineWidth = p.lineWidth * dpr;
+          ctx.stroke();
+        }
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 4. UI CONTROLLERS & EVENT LISTENERS
+     * ============================================================================
+     */
+    function applyPanZoom() {
+      panZoomLayer.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+      zoomLevelLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+    }
+
+    function resetView() {
+      state.zoom = 1; state.panX = 0; state.panY = 0; applyPanZoom();
+    }
+
+    function updateFloorTabsUI() {
+      document.querySelectorAll(".floor-tab").forEach(tab => {
+        const isAct = Number(tab.getAttribute("data-floor")) === state.activeFloor;
+        tab.className = isAct
+          ? "floor-tab active px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition"
+          : "floor-tab px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition";
+      });
+    }
+
+    function renderCategoryChips() {
+      const cats = ["All", "Labs", "Classrooms", "Offices & Staff", "Incubation", "Restrooms", "Other Depts"];
+      categoryChipsContainer.innerHTML = cats.map(cat => {
+        const active = cat === state.activeCategory;
+        return `<button data-cat="${cat}" class="cat-chip ${active ? 'bg-indigo-600 text-white font-semibold' : 'bg-slate-100 text-slate-600 font-medium hover:bg-slate-200'} px-2.5 py-1 rounded-lg text-[11px] transition">${cat}</button>`;
+      }).join("");
+      categoryChipsContainer.querySelectorAll(".cat-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          state.activeCategory = chip.getAttribute("data-cat");
+          renderCategoryChips();
+          renderDirectory();
+        });
+      });
+    }
+
+    function selectRoom(floorId, roomId) {
+      state.activeFloor = floorId;
+      state.selectedRoomId = roomId;
+      updateFloorTabsUI();
+
+      const floorObj = FLOORS[floorId];
+      const room = floorObj.rooms.find(r => r.id === roomId);
+      if (!room) return;
+
+      const style = CATEGORY_STYLES[room.category] || CATEGORY_STYLES["Other Depts"];
+      document.getElementById("drawerRoomBadge").textContent = room.code;
+      const catBadge = document.getElementById("drawerCategoryBadge");
+      catBadge.textContent = room.category;
+      catBadge.className = `px-2 py-0.5 rounded-lg text-[11px] font-semibold ${style.badgeBg} ${style.badgeText}`;
+      document.getElementById("drawerRoomName").textContent = room.name;
+      document.getElementById("drawerFloorName").textContent = `${floorObj.shortName} • ${room.wing}`;
+      document.getElementById("drawerDirections").textContent = room.directions;
+      infoDrawer.classList.remove("hidden");
+
+      renderView();
+      renderDirectory();
+    }
+
+    function renderView() {
+      if (state.is3DView) {
+        singleFloorContainer.classList.add("hidden");
+        building3DContainer.classList.remove("hidden");
+        zoomControls.classList.add("hidden");
+        render3DBuildingScene();
+      } else {
+        singleFloorContainer.classList.remove("hidden");
+        building3DContainer.classList.add("hidden");
+        zoomControls.classList.remove("hidden");
+        singleFloorContainer.innerHTML = buildFloorSVG(FLOORS[state.activeFloor]);
+        document.querySelectorAll(".room-group").forEach(rg => {
+          rg.addEventListener("click", (e) => {
+            e.stopPropagation();
+            selectRoom(Number(rg.getAttribute("data-floor-id")), rg.getAttribute("data-room-id"));
+          });
+        });
+      }
+    }
+
+    function renderDirectory() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const isGlobal = q.length > 0 || state.activeCategory !== "All";
+      const floorsToScan = isGlobal ? FLOORS : [FLOORS[state.activeFloor]];
+      const matches = [];
+      floorsToScan.forEach(floor => {
+        floor.rooms.forEach(room => {
+          const catOk = state.activeCategory === "All" || room.category === state.activeCategory;
+          const textOk = !q || room.code.toLowerCase().includes(q) || room.name.toLowerCase().includes(q) || room.wing.toLowerCase().includes(q) || floor.shortName.toLowerCase().includes(q);
+          if (catOk && textOk) matches.push({ floor, room });
+        });
+      });
+
+      directoryCountLabel.textContent = `${matches.length} ${matches.length === 1 ? "space" : "spaces"} found`;
+      scopeBadge.textContent = isGlobal ? "All 5 Floors" : FLOORS[state.activeFloor].shortName;
+
+      if (matches.length === 0) {
+        roomListContainer.innerHTML = `<div class="text-center py-10 px-4 text-xs text-slate-500">No matching rooms found. Try searching "305", "306", "402", "Incubation", or "HOD".</div>`;
+        return;
+      }
+
+      roomListContainer.innerHTML = matches.map(({ floor, room }) => {
+        const isSel = room.id === state.selectedRoomId && floor.id === state.activeFloor;
+        const style = CATEGORY_STYLES[room.category] || CATEGORY_STYLES["Other Depts"];
+        return `
+          <button type="button" data-dir-floor="${floor.id}" data-dir-room="${room.id}"
+            class="dir-item w-full text-left p-3 rounded-xl border transition flex items-start justify-between gap-2.5 ${
+              isSel ? "bg-indigo-50/90 border-indigo-500 shadow-xs" : "bg-white border-slate-200/90 hover:border-indigo-300 hover:bg-slate-50"
+            }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${isSel ? 'bg-indigo-600 text-white' : 'bg-slate-900 text-white'}">${room.code}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${style.badgeBg} ${style.badgeText}">${room.category}</span>
+                ${isGlobal ? `<span class="text-[10px] font-semibold text-slate-400">• ${floor.shortName}</span>` : ""}
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900 truncate">${room.name}</div>
+              <div class="text-[11px] text-slate-500 truncate">${room.wing}</div>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        `;
+      }).join("");
+
+      roomListContainer.querySelectorAll(".dir-item").forEach(item => {
+        item.addEventListener("click", () => {
+          selectRoom(Number(item.getAttribute("data-dir-floor")), item.getAttribute("data-dir-room"));
+          closeMobileSidebar();
+        });
+      });
+    }
+
+    // Event Listeners
+    btnView2D.addEventListener("click", () => {
+      state.is3DView = false;
+      btnView2D.className = "px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition";
+      btnView3D.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5";
+      renderView();
+    });
+    btnView3D.addEventListener("click", () => {
+      state.is3DView = true;
+      btnView3D.className = "px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition flex items-center gap-1.5";
+      btnView2D.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition";
+      renderView();
+    });
+
+    document.querySelectorAll(".floor-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.activeFloor = Number(tab.getAttribute("data-floor"));
+        updateFloorTabsUI();
+        renderView();
+        renderDirectory();
+      });
+    });
+
+    document.querySelectorAll(".b3d-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        b3dState.mode = btn.getAttribute("data-b3dmode");
+        document.querySelectorAll(".b3d-mode-btn").forEach(b => {
+          b.className = b === btn
+            ? "b3d-mode-btn active px-2.5 py-1.5 rounded-xl font-bold bg-indigo-600 text-white shadow-xs transition"
+            : "b3d-mode-btn px-2.5 py-1.5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition";
+        });
+        render3DBuildingScene();
+      });
+    });
+
+    document.querySelectorAll(".b3d-cam-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = btn.getAttribute("data-b3dcam");
+        if (p === "front") { b3dState.yaw = 0; b3dState.pitch = 0.22; }
+        else if (p === "iso") { b3dState.yaw = 0.65; b3dState.pitch = 0.32; }
+        else if (p === "side") { b3dState.yaw = 1.48; b3dState.pitch = 0.24; }
+        else if (p === "top") { b3dState.yaw = 0; b3dState.pitch = 1.42; }
+        document.querySelectorAll(".b3d-cam-btn").forEach(b => {
+          b.className = b === btn
+            ? "b3d-cam-btn px-2.5 py-1.5 rounded-xl bg-slate-900 text-white transition"
+            : "b3d-cam-btn px-2.5 py-1.5 rounded-xl text-slate-700 hover:bg-slate-100 transition";
+        });
+        render3DBuildingScene();
+      });
+    });
+
+    globalSearchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", !state.searchQuery);
+      renderDirectory();
+      if (!state.is3DView) renderView();
+    });
+    clearSearchBtn.addEventListener("click", () => {
+      state.searchQuery = ""; globalSearchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderDirectory();
+      if (!state.is3DView) renderView();
+    });
+
+    mapViewport.addEventListener("mousedown", (e) => {
+      if (state.is3DView || e.target.closest(".room-group")) return;
+      state.isDraggingMap = true;
+      state.dragStartX = e.clientX - state.panX;
+      state.dragStartY = e.clientY - state.panY;
+    });
+    building3DCanvas.addEventListener("mousedown", (e) => {
+      b3dState.isDragging = true;
+      b3dState.lastX = e.clientX; b3dState.lastY = e.clientY;
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (state.isDraggingMap) {
+        state.panX = e.clientX - state.dragStartX;
+        state.panY = e.clientY - state.dragStartY;
+        applyPanZoom();
+      }
+      if (b3dState.isDragging) {
+        b3dState.yaw += (e.clientX - b3dState.lastX) * 0.008;
+        b3dState.pitch = Math.max(0.08, Math.min(1.45, b3dState.pitch + (e.clientY - b3dState.lastY) * 0.008));
+        b3dState.lastX = e.clientX; b3dState.lastY = e.clientY;
+        render3DBuildingScene();
+      }
+    });
+    window.addEventListener("mouseup", () => {
+      state.isDraggingMap = false; b3dState.isDragging = false;
+    });
+
+    mapViewport.addEventListener("wheel", (e) => {
+      if (state.is3DView) return;
+      e.preventDefault();
+      state.zoom = Math.max(0.5, Math.min(3, state.zoom + (e.deltaY < 0 ? 0.12 : -0.12)));
+      applyPanZoom();
+    }, { passive: false });
+    building3DCanvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      b3dState.distance = Math.max(15, Math.min(52, b3dState.distance + (e.deltaY > 0 ? 1.5 : -1.5)));
+      render3DBuildingScene();
+    }, { passive: false });
+
+    document.getElementById("zoomInBtn").addEventListener("click", () => { state.zoom = Math.min(3, state.zoom + 0.25); applyPanZoom(); });
+    document.getElementById("zoomOutBtn").addEventListener("click", () => { state.zoom = Math.max(0.5, state.zoom - 0.25); applyPanZoom(); });
+    document.getElementById("resetZoomBtn").addEventListener("click", resetView);
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      infoDrawer.classList.add("hidden"); state.selectedRoomId = null; renderView(); renderDirectory();
+    });
+
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const directorySidebar = document.getElementById("directorySidebar");
+    function closeMobileSidebar() {
+      directorySidebar.classList.add("-translate-x-full");
+      sidebarBackdrop.classList.add("hidden");
+    }
+    mobileMenuBtn.addEventListener("click", () => {
+      directorySidebar.classList.remove("-translate-x-full");
+      sidebarBackdrop.classList.remove("hidden");
+    });
+    sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+    window.addEventListener("resize", () => { if (state.is3DView) render3DBuildingScene(); });
+
+    // Initialize
+    renderCategoryChips();
+    renderDirectory();
+    renderView();
+  </script>
+</body>
+</html>
