@@ -196,15 +196,15 @@
   },
   {
     "code": "COM",
-    "name": "Commerce Block",
+    "name": "FGC Dept of Commerce",
     "category": "academic",
     "floorsLabel": "G+2",
     "priority": false,
     "hasFloorMapping": false,
     "x": 28,
     "y": 82,
-    "lat": 12.90122,
-    "lng": 77.51782,
+    "lat": 12.900747,
+    "lng": 77.517201,
     "notes": "Commerce department block (near Canteen, bottom-left)."
   },
   {
@@ -284,5 +284,70 @@
     "lat": 12.902336,
     "lng": 77.518157,
     "notes": "Gym and physical education facility located in the cellar."
+  },
+  {
+    "code": "G1",
+    "name": "C Grounds",
+    "category": "open",
+    "floorsLabel": "Open",
+    "priority": false,
+    "hasFloorMapping": false,
+    "x": 10,
+    "y": 90,
+    "lat": 12.899638,
+    "lng": 77.516129,
+    "notes": "Playground."
+  },
+  {
+    "code": "G2",
+    "name": "B Grounds",
+    "category": "open",
+    "floorsLabel": "Open",
+    "priority": false,
+    "hasFloorMapping": false,
+    "x": 20,
+    "y": 92,
+    "lat": 12.899523,
+    "lng": 77.516890,
+    "notes": "Playground."
+  },
+  {
+    "code": "P2",
+    "name": "Car Parking",
+    "category": "open",
+    "floorsLabel": "Open",
+    "priority": false,
+    "hasFloorMapping": false,
+    "x": 32,
+    "y": 94,
+    "lat": 12.899413,
+    "lng": 77.517518,
+    "notes": "Car parking area."
+  },
+  {
+    "code": "P1",
+    "name": "2 Wheeler Parking",
+    "category": "open",
+    "floorsLabel": "Open",
+    "priority": false,
+    "hasFloorMapping": false,
+    "x": 48,
+    "y": 94,
+    "lat": 12.899330,
+    "lng": 77.518472,
+    "notes": "Two-wheeler parking area."
+  },
+  {
+    "code": "CoE",
+    "name": "Centre of Excellence",
+    "category": "academic",
+    "floorsLabel": "G+2",
+    "priority": false,
+    "hasFloorMapping": false,
+    "x": 30,
+    "y": 78,
+    "lat": 12.900564,
+    "lng": 77.517523,
+    "notes": "Centre of Excellence."
   }
 ]
