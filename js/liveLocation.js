@@ -60,8 +60,63 @@ export function initLiveLocation() {
   const stopBtn = document.getElementById('live-stop');
   const simBtn = document.getElementById('live-simulate');
   const peerListEl = document.getElementById('live-peer-list');
+  const liveMapEl = document.getElementById('live-map-canvas');
+  const viewLiveEl = document.getElementById('view-live');
 
   if (!statusEl || !startBtn || !stopBtn || !peerListEl) return;
+
+  // Compact embedded Leaflet OpenStreetMap view inside Live Share tab
+  let liveMap = null;
+  let livePeerLayer = null;
+
+  function ensureLiveMap() {
+    if (!liveMapEl || liveMap || typeof L === 'undefined') return;
+    liveMap = L.map(liveMapEl, {
+      center: [12.9022, 77.5186],
+      zoom: 17,
+      minZoom: 15,
+      maxZoom: 20,
+      zoomControl: true,
+      attributionControl: true,
+    });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 20,
+      attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(liveMap);
+    livePeerLayer = L.layerGroup().addTo(liveMap);
+  }
+
+  function updateLiveMapMarkers(peerArray) {
+    if (!liveMap || !livePeerLayer || typeof L === 'undefined') return;
+    livePeerLayer.clearLayers();
+    peerArray.forEach((peer) => {
+      if (typeof peer.lat !== 'number' || typeof peer.lng !== 'number') return;
+      const icon = L.divIcon({
+        className: 'leaflet-peer-icon',
+        html: `
+          <div class="peer-marker-leaflet">
+            <span class="peer-dot" aria-hidden="true"></span>
+            <span class="peer-label">${peer.name || 'Peer'}</span>
+          </div>
+        `,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+      L.marker([peer.lat, peer.lng], { icon, interactive: false }).addTo(livePeerLayer);
+    });
+  }
+
+  ensureLiveMap();
+
+  if (viewLiveEl) {
+    const observer = new MutationObserver(() => {
+      if (!viewLiveEl.hidden) {
+        ensureLiveMap();
+        setTimeout(() => liveMap?.invalidateSize(), 60);
+      }
+    });
+    observer.observe(viewLiveEl, { attributes: true, attributeFilter: ['hidden', 'class'] });
+  }
 
   const clientId = createClientId();
   const peers = new Map();
@@ -84,6 +139,7 @@ export function initLiveLocation() {
     });
 
     updatePeerMarkers(peerArray);
+    updateLiveMapMarkers(peerArray);
 
     peerListEl.innerHTML = '';
     if (peerArray.length === 0) {
